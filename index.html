@@ -277,35 +277,95 @@ footer{ text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:1
   .branch-label{flex:none;align-self:flex-start}
 }
 
-/* ---------- GRADE PICKER (combined app) ---------- */
-#home{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
-#home .home-cover{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:32px 28px;margin-bottom:26px;box-shadow:8px 8px 0 #FFD166;position:relative;overflow:hidden}
-#home .home-cover::after{content:"✏️ 📚 🎨 🌟 ⚽ 🤖";position:absolute;right:18px;top:14px;font-size:22px;letter-spacing:6px;opacity:.9}
-#home h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(26px,4.5vw,42px);line-height:1.15}
-#home h1 .rainbow{background:linear-gradient(90deg,#EF476F,#F78C1F,#FFD166,#06D6A0,#118AB2,#7B5EA7);-webkit-background-clip:text;background-clip:text;color:transparent}
-#home .home-sub{margin-top:10px;font-size:16px;max-width:640px;font-weight:600}
-.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.grade-card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px 20px;cursor:pointer;box-shadow:6px 6px 0 var(--gc);transition:transform .12s ease;text-align:left}
-.grade-card:hover{transform:translate(-3px,-3px)}
-.grade-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--gc)}
-.grade-card .num{font-family:'Baloo 2',cursive;font-weight:800;font-size:44px;color:var(--gc);line-height:1}
-.grade-card .lbl{font-family:'Baloo 2',cursive;font-weight:800;font-size:20px;margin-top:2px}
-.grade-card .meta{font-size:13px;font-weight:700;opacity:.7;margin-top:8px}
-.grade-card .go{display:inline-block;margin-top:12px;background:var(--gc);color:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:6px 14px;font-family:'Baloo 2',cursive;font-weight:800;font-size:14px;text-shadow:0 1px 0 rgba(0,0,0,.18)}
-#backbar{max-width:1100px;margin:0 auto;padding:14px 18px 0}
-#backbar button{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 16px;font-family:'Baloo 2',cursive;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+/* ---------- GRADE PICKER (redesigned) ---------- */
+#home{max-width:1120px;margin:0 auto;padding:26px 18px 72px}
+.home-hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 340px at 12% -20%, #FFE3EA 0%, transparent 55%),
+    radial-gradient(900px 360px at 105% -10%, #DFF2F9 0%, transparent 52%),
+    radial-gradient(700px 300px at 60% 120%, #DDF6EE 0%, transparent 55%),
+    #fff;
+  border:3px solid var(--ink);border-radius:30px;
+  padding:40px 36px 32px;margin-bottom:30px;
+  box-shadow:10px 10px 0 #FFD166;
+}
+.home-hero .floaties{position:absolute;inset:0;pointer-events:none;font-size:30px;opacity:.5}
+.home-hero .floaties span{position:absolute}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:1px;background:#EF476F;color:#fff;padding:7px 16px;border-radius:999px;box-shadow:3px 3px 0 var(--ink);border:2px solid var(--ink)}
+.home-hero h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(30px,5.4vw,54px);line-height:1.1;margin-top:16px}
+.home-hero h1 .rainbow{background:linear-gradient(90deg,#EF476F,#F78C1F,#FFD166,#06D6A0,#118AB2,#7B5EA7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-hero .home-sub{margin-top:12px;font-size:16.5px;max-width:680px;font-weight:600;line-height:1.55}
+.hero-feats{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.hero-feats .pill{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 15px;font-weight:800;font-size:13.5px;box-shadow:2px 2px 0 var(--ink)}
+.hero-stats{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px}
+.hero-stats .stat{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;line-height:1;box-shadow:3px 3px 0 var(--ink);min-width:78px}
+.hero-stats .stat b{font-family:'Baloo 2',cursive;font-size:30px;color:var(--ink)}
+.hero-stats .stat span{font-size:11.5px;font-weight:800;opacity:.65;margin-top:4px;letter-spacing:.5px}
+
+.pick-title{font-family:'Baloo 2',cursive;font-weight:800;font-size:21px;margin:6px 4px 18px;display:flex;align-items:center;gap:12px;color:var(--ink)}
+.pick-title::before,.pick-title::after{content:"";height:3px;flex:1;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px);border-radius:3px}
+
+.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:20px}
+.grade-card{
+  background:#fff;border:3px solid var(--ink);border-radius:24px;cursor:pointer;
+  overflow:hidden;box-shadow:7px 7px 0 var(--gc);
+  transition:transform .14s ease, box-shadow .14s ease;display:flex;flex-direction:column;
+}
+.grade-card:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--gc)}
+.grade-card:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--gc)}
+.grade-card .gc-top{position:relative;padding:22px 20px 18px;color:#fff;background:linear-gradient(135deg, var(--gc) 0%, var(--gc2) 100%);border-bottom:3px solid var(--ink)}
+.grade-card .gc-emoji{position:absolute;right:12px;bottom:6px;font-size:52px;opacity:.92;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.grade-card .gc-num{font-weight:800;font-size:13px;letter-spacing:2px;opacity:.95;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.grade-card .gc-title{font-family:'Baloo 2',cursive;font-weight:800;font-size:34px;line-height:1;margin-top:2px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.grade-card .gc-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:11px;flex:1}
+.grade-card .gc-badges{display:flex;gap:8px;flex-wrap:wrap}
+.grade-card .gc-badges .b{background:var(--gcl);color:var(--gcd);border:2px solid var(--gc);border-radius:999px;padding:3px 11px;font-weight:800;font-size:12.5px}
+.grade-card .gc-theme{font-size:13.5px;font-weight:600;color:#5b5460;line-height:1.5}
+.grade-card .gc-go{margin-top:auto;background:var(--gc);color:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:11px 14px;font-family:'Baloo 2',cursive;font-weight:800;font-size:15.5px;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.2);box-shadow:3px 3px 0 var(--ink)}
+.grade-card:hover .gc-go{background:var(--gc2)}
+
+.home-foot{text-align:center;margin-top:30px;font-size:13px;font-weight:700;opacity:.6}
+
+#backbar{max-width:1120px;margin:0 auto;padding:14px 18px 0}
+#backbar button{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:9px 18px;font-family:'Baloo 2',cursive;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+#backbar button:hover{transform:translate(-1px,-1px)}
 #backbar button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+@media (max-width:560px){
+  .home-hero{padding:28px 22px 24px}
+  .grade-card .gc-title{font-size:30px}
+}
 #gradeView{display:none}
 </style>
 </head>
 <body>
 <div id="home">
-  <div class="home-cover">
-    <span class="kicker">TIẾNG ANH THCS · GLOBAL SUCCESS</span>
-    <h1>Bộ Từ vựng <span class="rainbow">Tiếng Anh Cấp 2</span><br>Lớp 6 · 7 · 8 · 9</h1>
-    <p class="home-sub">Chọn lớp để mở sơ đồ tư duy từ vựng. Mỗi lớp có 12 units, phát âm 🔊, câu ví dụ, luyện viết ✍️ và quiz trắc nghiệm 📝. Chúc các em học tốt! 🌈</p>
+  <div class="home-hero">
+    <div class="floaties">
+      <span style="left:6%;top:16%">✏️</span>
+      <span style="left:22%;top:66%">📖</span>
+      <span style="right:30%;top:10%">🌟</span>
+      <span style="right:8%;top:60%">🎧</span>
+      <span style="right:44%;bottom:8%">🎨</span>
+    </div>
+    <span class="hero-kicker">📚 TIẾNG ANH THCS · GLOBAL SUCCESS</span>
+    <h1>Bộ Từ vựng <span class="rainbow">Tiếng Anh Cấp 2</span></h1>
+    <p class="home-sub">Sơ đồ tư duy từ vựng 4 lớp 6 · 7 · 8 · 9. Chọn lớp để bắt đầu — bấm vào từ để xem ví dụ, nghe phát âm, luyện viết và làm quiz trắc nghiệm. Chúc các em học tốt! 🌈</p>
+    <div class="hero-feats">
+      <span class="pill">🔊 Phát âm</span>
+      <span class="pill">📖 Câu ví dụ</span>
+      <span class="pill">✍️ Luyện viết</span>
+      <span class="pill">📝 Quiz trắc nghiệm</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>4</b><span>LỚP</span></div>
+      <div class="stat"><b>48</b><span>UNITS</span></div>
+      <div class="stat"><b>651</b><span>TỪ VỰNG</span></div>
+    </div>
   </div>
+  <div class="pick-title">👇 Chọn lớp của em</div>
   <div class="grade-grid" id="gradeGrid"></div>
+  <div class="home-foot">Made with 💚 · Sơ đồ tư duy Từ vựng Tiếng Anh THCS – Global Success</div>
 </div>
 <div id="backbar" style="display:none"><button id="backBtn">← Chọn lớp khác</button></div>
 <div class="wrap" id="gradeView">
@@ -1646,11 +1706,18 @@ function speak(text, rate){
 
 /* ===== GRADE PICKER (combined) ===== */
 const GRADE_COLORS = {6:'#EF476F', 7:'#F78C1F', 8:'#06A77D', 9:'#118AB2'};
-const GRADE_META = {
-  6:'Units: My New School … Robots',
-  7:'Units: Hobbies … English-Speaking Countries',
-  8:'Units: Leisure Time … Life on Other Planets',
-  9:'Units: Local Community … My Future Career'
+const GRADE_EMOJI = {6:'🏫', 7:'🎨', 8:'🌏', 9:'🚀'};
+const GRADE_THEME = {
+  6:'Trường học, nhà cửa, bạn bè, thiên nhiên, Tết, thể thao, robot…',
+  7:'Sở thích, sức khoẻ, âm nhạc, ẩm thực, giao thông, phim ảnh…',
+  8:'Giải trí, nông thôn, phong tục, môi trường, thiên tai, khoa học…',
+  9:'Cộng đồng, thành phố, du lịch, tiếng Anh toàn cầu, nghề nghiệp…'
+};
+const GRADE_GRAD = {
+  6:{g2:'#FF7EA5', l:'#FFE3EA', d:'#B71C46'},
+  7:{g2:'#FFB454', l:'#FFEBD4', d:'#A85A0A'},
+  8:{g2:'#2ED9A8', l:'#DDF6EE', d:'#046A50'},
+  9:{g2:'#35B6DE', l:'#DFF2F9', d:'#0A5D78'}
 };
 const homeEl = document.getElementById('home');
 const gradeView = document.getElementById('gradeView');
@@ -1665,13 +1732,25 @@ function buildGradeCards(){
   [6,7,8,9].forEach(g => {
     let words = 0;
     ALL_GRADES[g].forEach(u => u.branches.forEach(b => words += b.words.length));
+    const gr = GRADE_GRAD[g];
     const card = document.createElement('div');
     card.className = 'grade-card';
     card.style.setProperty('--gc', GRADE_COLORS[g]);
+    card.style.setProperty('--gc2', gr.g2);
+    card.style.setProperty('--gcl', gr.l);
+    card.style.setProperty('--gcd', gr.d);
     card.dataset.grade = g;
-    card.innerHTML = `<div class="num">${g}</div><div class="lbl">Lớp ${g}</div>`
-      + `<div class="meta">12 units · ${words} từ<br>${GRADE_META[g]}</div>`
-      + `<span class="go">Mở lớp ${g} →</span>`;
+    card.innerHTML = `
+      <div class="gc-top">
+        <div class="gc-num">LỚP</div>
+        <div class="gc-title">Lớp ${g}</div>
+        <div class="gc-emoji">${GRADE_EMOJI[g]}</div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-badges"><span class="b">12 units</span><span class="b">${words} từ</span></div>
+        <div class="gc-theme">${GRADE_THEME[g]}</div>
+        <div class="gc-go">Mở lớp ${g} →</div>
+      </div>`;
     grid.appendChild(card);
   });
   grid.addEventListener('click', e => {
