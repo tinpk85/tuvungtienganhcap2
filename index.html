@@ -276,7 +276,10 @@ footer{ text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:1
   .branch{flex-direction:column;gap:8px}
   .branch-label{flex:none;align-self:flex-start}
 }
-
+/* ---------- EXTENDED VOCAB BRANCH (appended at end of map) ---------- */
+.branch-ext{position:relative}
+.branch-ext .branch-label{border-style:dashed}
+.branch-ext::before{content:"";position:absolute;left:-24px;top:14px;bottom:14px;width:3px;background:repeating-linear-gradient(180deg,#C9A227 0 8px,transparent 8px 14px);border-radius:3px}
 /* ---------- GRADE PICKER (redesigned) ---------- */
 #home{max-width:1120px;margin:0 auto;padding:26px 18px 72px}
 .home-hero{
@@ -302,10 +305,8 @@ footer{ text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:1
 .hero-stats .stat{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;line-height:1;box-shadow:3px 3px 0 var(--ink);min-width:78px}
 .hero-stats .stat b{font-family:'Baloo 2',cursive;font-size:30px;color:var(--ink)}
 .hero-stats .stat span{font-size:11.5px;font-weight:800;opacity:.65;margin-top:4px;letter-spacing:.5px}
-
 .pick-title{font-family:'Baloo 2',cursive;font-weight:800;font-size:21px;margin:6px 4px 18px;display:flex;align-items:center;gap:12px;color:var(--ink)}
 .pick-title::before,.pick-title::after{content:"";height:3px;flex:1;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px);border-radius:3px}
-
 .grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:20px}
 .grade-card{
   background:#fff;border:3px solid var(--ink);border-radius:24px;cursor:pointer;
@@ -324,9 +325,7 @@ footer{ text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:1
 .grade-card .gc-theme{font-size:13.5px;font-weight:600;color:#5b5460;line-height:1.5}
 .grade-card .gc-go{margin-top:auto;background:var(--gc);color:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:11px 14px;font-family:'Baloo 2',cursive;font-weight:800;font-size:15.5px;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.2);box-shadow:3px 3px 0 var(--ink)}
 .grade-card:hover .gc-go{background:var(--gc2)}
-
 .home-foot{text-align:center;margin-top:30px;font-size:13px;font-weight:700;opacity:.6}
-
 #backbar{max-width:1120px;margin:0 auto;padding:14px 18px 0}
 #backbar button{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:9px 18px;font-family:'Baloo 2',cursive;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 #backbar button:hover{transform:translate(-1px,-1px)}
@@ -350,17 +349,18 @@ footer{ text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:1
     </div>
     <span class="hero-kicker">📚 TIẾNG ANH THCS · GLOBAL SUCCESS</span>
     <h1>Bộ Từ vựng <span class="rainbow">Tiếng Anh Cấp 2</span></h1>
-    <p class="home-sub">Sơ đồ tư duy từ vựng 4 lớp 6 · 7 · 8 · 9. Chọn lớp để bắt đầu — bấm vào từ để xem ví dụ, nghe phát âm, luyện viết và làm quiz trắc nghiệm. Chúc các em học tốt! 🌈</p>
+    <p class="home-sub">Sơ đồ tư duy từ vựng 4 lớp 6 · 7 · 8 · 9. Chọn lớp để bắt đầu — bấm vào từ để xem ví dụ, nghe phát âm, luyện viết và làm quiz trắc nghiệm. Mỗi unit có thêm từ vựng mở rộng ⭐. Chúc các em học tốt! 🌈</p>
     <div class="hero-feats">
       <span class="pill">🔊 Phát âm</span>
       <span class="pill">📖 Câu ví dụ</span>
       <span class="pill">✍️ Luyện viết</span>
       <span class="pill">📝 Quiz trắc nghiệm</span>
+      <span class="pill">⭐ Từ vựng mở rộng</span>
     </div>
     <div class="hero-stats">
       <div class="stat"><b>4</b><span>LỚP</span></div>
       <div class="stat"><b>48</b><span>UNITS</span></div>
-      <div class="stat"><b>651</b><span>TỪ VỰNG</span></div>
+      <div class="stat"><b>1159</b><span>TỪ VỰNG</span></div>
     </div>
   </div>
   <div class="pick-title">👇 Chọn lớp của em</div>
@@ -439,7 +439,19 @@ const ALL_GRADES = {
     ["smart","adj","/smɑːt/","bảnh bao, gọn gàng",["You look smart in your new uniform.","He always dresses smart for school.","The students look smart today."]],
   ]},
  ],
- tip:'Ghép từ với đồ vật thật trong cặp sách của em: cầm từng món lên và nói to tên tiếng Anh!'},
+ tip:'Ghép từ với đồ vật thật trong cặp sách của em: cầm từng món lên và nói to tên tiếng Anh!',
+ extra:[
+   ["timetable","n","/ˈtaɪmteɪbl/","thời khoá biểu",["Check the timetable for Monday.","Our timetable has six classes."]],
+   ["break time","n","/ˈbreɪk taɪm/","giờ ra chơi",["We play football at break time.","Break time is fifteen minutes."]],
+   ["uniform","n","/ˈjuːnɪfɔːm/","đồng phục",["I wear my school uniform every day.","The uniform is white and blue."]],
+   ["principal","n","/ˈprɪnsəpl/","hiệu trưởng",["The principal greeted new students.","We met the school principal."]],
+   ["canteen","n","/kænˈtiːn/","căng tin",["We eat lunch in the canteen.","The canteen sells snacks and drinks."]],
+   ["library","n","/ˈlaɪbrəri/","thư viện",["I borrow books from the library.","The library is quiet and cool."]],
+   ["subject","n","/ˈsʌbdʒɪkt/","môn học",["Maths is my favourite subject.","We study many subjects at school."]],
+   ["playground","n","/ˈpleɪɡraʊnd/","sân chơi",["Children play in the playground.","The playground has swings and slides."]],
+   ["homework","n","/ˈhəʊmwɜːk/","bài tập về nhà",["I do my homework after dinner.","Our homework is due tomorrow."]],
+   ["excited","adj","/ɪkˈsaɪtɪd/","hào hứng, phấn khích",["I am excited about the new term.","She feels excited on the first day."]]
+ ]},
 
 {n:2, u:'#F78C1F', ul:'#FFF0DC', emo:'🏠', title:'My House', vi:'Ngôi nhà của tôi',
  branches:[
@@ -470,7 +482,19 @@ const ALL_GRADES = {
     ["strange","adj","/streɪndʒ/","kì lạ",["I had a strange dream last night.","There is a strange noise in the attic.","This food has a strange taste."]],
   ]},
  ],
- tip:'Đi quanh nhà và dán giấy nhớ tên tiếng Anh lên từng đồ vật – mỗi ngày nhìn thấy là một lần ôn!'},
+ tip:'Đi quanh nhà và dán giấy nhớ tên tiếng Anh lên từng đồ vật – mỗi ngày nhìn thấy là một lần ôn!',
+ extra:[
+   ["living room","n","/ˈlɪvɪŋ ruːm/","phòng khách",["We watch TV in the living room.","The living room has a big sofa."]],
+   ["bedroom","n","/ˈbedruːm/","phòng ngủ",["My bedroom is small but cosy.","She cleans her bedroom every week."]],
+   ["kitchen","n","/ˈkɪtʃɪn/","nhà bếp",["Mum cooks dinner in the kitchen.","The kitchen smells of fresh bread."]],
+   ["bathroom","n","/ˈbɑːθruːm/","phòng tắm",["I brush my teeth in the bathroom.","The bathroom is upstairs."]],
+   ["balcony","n","/ˈbælkəni/","ban công",["We grow flowers on the balcony.","The balcony has a nice view."]],
+   ["garden","n","/ˈɡɑːdn/","khu vườn",["Grandpa grows vegetables in the garden.","We play in the garden."]],
+   ["garage","n","/ˈɡærɑːʒ/","nhà để xe",["The car is parked in the garage.","Dad fixes bikes in the garage."]],
+   ["stairs","n","/steəz/","cầu thang",["I run up the stairs.","Be careful on the stairs."]],
+   ["roof","n","/ruːf/","mái nhà",["The roof is red.","Rain falls on the roof."]],
+   ["tidy","adj","/ˈtaɪdi/","gọn gàng, ngăn nắp",["Keep your room tidy.","Her desk is always tidy."]]
+ ]},
 
 {n:3, u:'#06A77D', ul:'#E0F5EE', emo:'👫', title:'My Friends', vi:'Bạn bè của tôi',
  branches:[
@@ -498,7 +522,19 @@ const ALL_GRADES = {
     ["shy","adj","/ʃaɪ/","xấu hổ",["Don't be shy! Say hello to them.","He is too shy to speak in class.","The shy girl smiled quietly."]],
   ]},
  ],
- tip:'Chọn 3 người bạn thân và miêu tả mỗi bạn bằng 1 từ ngoại hình + 2 từ tính cách. Ví dụ: "Lan is slim, friendly and funny."'},
+ tip:'Chọn 3 người bạn thân và miêu tả mỗi bạn bằng 1 từ ngoại hình + 2 từ tính cách. Ví dụ: "Lan is slim, friendly and funny."',
+ extra:[
+   ["classmate","n","/ˈklɑːsmeɪt/","bạn cùng lớp",["Lan is my classmate.","My classmates are friendly."]],
+   ["neighbour","n","/ˈneɪbə/","hàng xóm",["My neighbour has a cute dog.","We help our neighbours."]],
+   ["generous","adj","/ˈdʒenərəs/","hào phóng",["He is generous and shares his toys.","She is a generous friend."]],
+   ["honest","adj","/ˈɒnɪst/","trung thực",["My friend is always honest.","Be honest with your friends."]],
+   ["polite","adj","/pəˈlaɪt/","lịch sự",["She is polite to everyone.","Polite children say thank you."]],
+   ["talkative","adj","/ˈtɔːkətɪv/","hay nói chuyện, lắm lời",["My friend is very talkative.","He is talkative in class."]],
+   ["curly","adj","/ˈkɜːli/","xoăn (tóc)",["She has curly hair.","His hair is short and curly."]],
+   ["get along with","v","/ɡet əˈlɒŋ wɪð/","hoà hợp với",["I get along with my classmates.","They get along well with everyone."]],
+   ["trust","v","/trʌst/","tin tưởng",["I trust my best friend.","Good friends trust each other."]],
+   ["support","v","/səˈpɔːt/","ủng hộ, hỗ trợ",["Friends support each other.","She supports me when I'm sad."]]
+ ]},
 
 {n:4, u:'#118AB2', ul:'#E2F3FA', emo:'🏙️', title:'My Neighbourhood', vi:'Khu phố của tôi',
  branches:[
@@ -525,7 +561,19 @@ const ALL_GRADES = {
     ["finally","adv","/ˈfaɪnəli/","cuối cùng",["Finally, we arrived at the station.","She finally finished her homework.","We waited for hours and finally the bus came."]],
   ]},
  ],
- tip:'Vẽ bản đồ mini khu phố của em và ghi chú các địa điểm bằng tiếng Anh, rồi tập chỉ đường từ nhà đến trường!'},
+ tip:'Vẽ bản đồ mini khu phố của em và ghi chú các địa điểm bằng tiếng Anh, rồi tập chỉ đường từ nhà đến trường!',
+ extra:[
+   ["street","n","/striːt/","con phố",["I live on a quiet street.","The street is full of shops."]],
+   ["market","n","/ˈmɑːkɪt/","chợ",["We buy fruit at the market.","The market is busy in the morning."]],
+   ["park","n","/pɑːk/","công viên",["Children play in the park.","We jog in the park every morning."]],
+   ["hospital","n","/ˈhɒspɪtl/","bệnh viện",["The hospital is near my house.","Doctors work at the hospital."]],
+   ["police station","n","/pəˈliːs steɪʃn/","đồn công an",["The police station is on Main Street.","Report to the police station."]],
+   ["post office","n","/ˈpəʊst ɒfɪs/","bưu điện",["I send letters at the post office.","The post office closes at 5 p.m."]],
+   ["bank","n","/bæŋk/","ngân hàng",["My mum works at a bank.","The bank is next to the market."]],
+   ["crossroads","n","/ˈkrɒsrəʊdz/","ngã tư",["Turn left at the crossroads.","The crossroads is always busy."]],
+   ["nearby","adj, adv","/ˌnɪəˈbaɪ/","ở gần đó",["There is a shop nearby.","We live nearby the school."]],
+   ["convenient","adj","/kənˈviːniənt/","tiện lợi",["This location is very convenient.","It is convenient to live near school."]]
+ ]},
 
 {n:5, u:'#0FA3B1', ul:'#E0F6F8', emo:'🏞️', title:'Natural Wonders of Viet Nam', vi:'Kì quan thiên nhiên Việt Nam',
  branches:[
@@ -556,7 +604,19 @@ const ALL_GRADES = {
     ["man-made","adj","/ˌmæn ˈmeɪd/","nhân tạo",["The pool is man-made, not natural.","This lake is man-made.","A robot is a man-made machine."]],
   ]},
  ],
- tip:'Gắn mỗi từ thiên nhiên với một địa danh thật: island → Phu Quoc Island, waterfall → Ban Gioc Waterfall, mount → Mount Fansipan…'},
+ tip:'Gắn mỗi từ thiên nhiên với một địa danh thật: island → Phu Quoc Island, waterfall → Ban Gioc Waterfall, mount → Mount Fansipan…',
+ extra:[
+   ["cave","n","/keɪv/","hang động",["Son Doong is the largest cave.","We explored a dark cave."]],
+   ["beach","n","/biːtʃ/","bãi biển",["We swim at the beach in summer.","The beach has white sand."]],
+   ["cliff","n","/klɪf/","vách đá",["The cliff overlooks the sea.","Don't stand near the cliff edge."]],
+   ["valley","n","/ˈvæli/","thung lũng",["The valley is green and quiet.","A river runs through the valley."]],
+   ["forest","n","/ˈfɒrɪst/","rừng",["Many animals live in the forest.","We walked through the forest."]],
+   ["scenery","n","/ˈsiːnəri/","phong cảnh",["The scenery here is beautiful.","We admired the mountain scenery."]],
+   ["explore","v","/ɪkˈsplɔː/","khám phá",["We explored the cave together.","They love to explore new places."]],
+   ["breathtaking","adj","/ˈbreθteɪkɪŋ/","ngoạn mục",["The view is breathtaking.","What a breathtaking sunset!"]],
+   ["peaceful","adj","/ˈpiːsfl/","yên bình",["The lake is calm and peaceful.","It was a peaceful morning."]],
+   ["protect","v","/prəˈtekt/","bảo vệ",["We must protect nature.","They protect the forest from fires."]]
+ ]},
 
 {n:6, u:'#D62839', ul:'#FDE6E6', emo:'🧧', title:'Our Tet Holiday', vi:'Tết của chúng em',
  branches:[
@@ -583,7 +643,19 @@ const ALL_GRADES = {
     ["throw","v","/θrəʊ/","ném, vứt",["Don't throw rubbish into the street.","Throw the ball to me!","She threw the paper in the bin."]],
   ]},
  ],
- tip:'Kể cho người thân nghe 5 việc gia đình em làm vào dịp Tết – bằng tiếng Anh nhé! "We decorate the house…"'},
+ tip:'Kể cho người thân nghe 5 việc gia đình em làm vào dịp Tết – bằng tiếng Anh nhé! "We decorate the house…"',
+ extra:[
+   ["red envelope","n","/red ˈenvələʊp/","phong bao lì xì đỏ",["Grandma gave me a red envelope.","Red envelopes bring good luck."]],
+   ["peach blossom","n","/piːtʃ ˈblɒsəm/","hoa đào",["We decorate our house with peach blossom.","Peach blossom means good luck at Tet."]],
+   ["kumquat tree","n","/ˈkʌmkwɒt triː/","cây quất",["We buy a kumquat tree for Tet.","The kumquat tree has small orange fruit."]],
+   ["banh chung","n","/bæn tʃɜːŋ/","bánh chưng",["We make banh chung every Tet.","Banh chung is a square rice cake."]],
+   ["reunite","v","/ˌriːjuˈnaɪt/","đoàn tụ",["Families reunite at Tet.","We reunite with relatives every year."]],
+   ["ancestor","n","/ˈænsestə/","tổ tiên",["We worship our ancestors at Tet.","Ancestors are remembered with respect."]],
+   ["greet","v","/ɡriːt/","chúc mừng, chào",["We greet elders on the first day of Tet.","They greeted us with warm smiles."]],
+   ["tradition","n","/trəˈdɪʃn/","truyền thống",["Tet has many old traditions.","We follow family traditions."]],
+   ["visit","v","/ˈvɪzɪt/","đi thăm",["We visit our grandparents at Tet.","They visited relatives on New Year Day."]],
+   ["joyful","adj","/ˈdʒɔɪfl/","vui vẻ, hân hoan",["Tet is a joyful time.","We had a joyful celebration."]]
+ ]},
 
 {n:7, u:'#7B5EA7', ul:'#EFE9F8', emo:'📺', title:'Television', vi:'Truyền hình',
  branches:[
@@ -618,7 +690,19 @@ const ALL_GRADES = {
     ["national television","n","/ˈnæʃnəl ˈtelɪvɪʒn/","truyền hình quốc gia",["The programme is on national television.","The match was shown on national television.","She appeared on national television."]],
   ]},
  ],
- tip:'Xem một chương trình em thích và viết 2 câu: tên chương trình + 1 tính từ nhận xét. "Doraemon is entertaining!"'},
+ tip:'Xem một chương trình em thích và viết 2 câu: tên chương trình + 1 tính từ nhận xét. "Doraemon is entertaining!"',
+ extra:[
+   ["broadcast","v","/ˈbrɔːdkɑːst/","phát sóng",["The match is broadcast live.","They broadcast the news every night."]],
+   ["channel","n","/ˈtʃænl/","kênh truyền hình",["VTV3 is a popular channel.","Change the channel, please."]],
+   ["episode","n","/ˈepɪsəʊd/","tập phim",["I watched the new episode.","This episode is very exciting."]],
+   ["host","n","/həʊst/","người dẫn chương trình",["The host welcomed the guests.","She is a famous TV host."]],
+   ["audience","n","/ˈɔːdiəns/","khán giả",["The audience clapped loudly.","Millions of viewers make up the audience."]],
+   ["advert","n","/ˈædvɜːt/","quảng cáo",["There are many adverts on TV.","I skip the adverts."]],
+   ["remote control","n","/rɪˈməʊt kənˈtrəʊl/","điều khiển từ xa",["Where is the remote control?","The remote control needs batteries."]],
+   ["interesting","adj","/ˈɪntrəstɪŋ/","thú vị",["This show is very interesting.","I find nature documentaries interesting."]],
+   ["turn on","v","/tɜːn ɒn/","bật (TV)",["Please turn on the TV.","She turned on the television."]],
+   ["turn off","v","/tɜːn ɒf/","tắt (TV)",["Turn off the TV before bed.","He turned off the television."]]
+ ]},
 
 {n:8, u:'#F25C05', ul:'#FEEBDD', emo:'⚽', title:'Sports and Games', vi:'Thể thao và trò chơi',
  branches:[
@@ -653,7 +737,19 @@ const ALL_GRADES = {
     ["score a goal","v","/skɔː ə ɡəʊl/","ghi bàn",["He scored a goal in the last minute.","She scored two goals today.","We need to score a goal to win."]],
   ]},
  ],
- tip:'Quy tắc vàng: PLAY + môn có bóng/cờ · DO + võ thuật, thể dục · GO + V-ing (go swimming, go cycling).'},
+ tip:'Quy tắc vàng: PLAY + môn có bóng/cờ · DO + võ thuật, thể dục · GO + V-ing (go swimming, go cycling).',
+ extra:[
+   ["team","n","/tiːm/","đội",["Our team won the match.","I play for the school team."]],
+   ["coach","n","/kəʊtʃ/","huấn luyện viên",["The coach trains us every day.","Our coach is very strict."]],
+   ["stadium","n","/ˈsteɪdiəm/","sân vận động",["The match is at the stadium.","The stadium was full of fans."]],
+   ["referee","n","/ˌrefəˈriː/","trọng tài",["The referee blew the whistle.","A referee controls the game."]],
+   ["champion","n","/ˈtʃæmpiən/","nhà vô địch",["She is the swimming champion.","Our team became the champion."]],
+   ["practise","v","/ˈpræktɪs/","luyện tập",["We practise football after school.","Practise every day to improve."]],
+   ["compete","v","/kəmˈpiːt/","thi đấu",["Athletes compete every four years.","We compete in the school games."]],
+   ["exercise","n, v","/ˈeksəsaɪz/","bài tập; tập thể dục",["Exercise is good for health.","I exercise every morning."]],
+   ["strong","adj","/strɒŋ/","khoẻ mạnh",["He is very strong.","Sport makes you strong."]],
+   ["medal","n","/ˈmedl/","huy chương",["She won a gold medal.","He got a medal for swimming."]]
+ ]},
 
 {n:9, u:'#0F7FBF', ul:'#E1F0FA', emo:'🌆', title:'Cities of the World', vi:'Các thành phố trên thế giới',
  branches:[
@@ -689,7 +785,19 @@ const ALL_GRADES = {
     ["visit","v","/ˈvɪzɪt/","ghé thăm",["I want to visit Seoul someday.","We visited our grandparents at Tet.","Many tourists visit Ha Long Bay."]],
   ]},
  ],
- tip:'Chơi trò "Thành phố – Địa danh": London → Big Ben, Paris → Eiffel Tower, Ha Noi → Hoan Kiem Lake…'},
+ tip:'Chơi trò "Thành phố – Địa danh": London → Big Ben, Paris → Eiffel Tower, Ha Noi → Hoan Kiem Lake…',
+ extra:[
+   ["capital city","n","/ˈkæpɪtl ˈsɪti/","thủ đô",["London is the capital city of England.","Ha Noi is the capital city of Viet Nam."]],
+   ["skyline","n","/ˈskaɪlaɪn/","đường chân trời (thành phố)",["The city skyline is beautiful at night.","Skyscrapers form the skyline."]],
+   ["harbour","n","/ˈhɑːbə/","bến cảng",["Boats are docked in the harbour.","Sydney has a famous harbour."]],
+   ["metro","n","/ˈmetrəʊ/","tàu điện ngầm",["We took the metro downtown.","The metro is fast and clean."]],
+   ["souvenir","n","/ˌsuːvəˈnɪə/","đồ lưu niệm",["I bought a souvenir from Paris.","Souvenirs remind us of a trip."]],
+   ["local food","n","/ˈləʊkl fuːd/","món ăn địa phương",["We tried the local food.","Local food here is spicy."]],
+   ["modern","adj","/ˈmɒdn/","hiện đại",["Singapore is a modern city.","The buildings look modern."]],
+   ["historic","adj","/hɪˈstɒrɪk/","mang tính lịch sử",["Rome is a historic city.","This is a historic building."]],
+   ["visit","v","/ˈvɪzɪt/","ghé thăm",["We visited Paris last summer.","I want to visit New York."]],
+   ["famous","adj","/ˈfeɪməs/","nổi tiếng",["The Eiffel Tower is famous.","This city is famous for its food."]]
+ ]},
 
 {n:10, u:'#06D6A0', ul:'#DFF9F0', emo:'🚀', title:'Our Houses in the Future', vi:'Ngôi nhà tương lai',
  branches:[
@@ -722,7 +830,19 @@ const ALL_GRADES = {
     ["might","v","/maɪt/","có thể, có lẽ",["We might live on Mars in the future.","It might rain later.","She might come to the party."]],
   ]},
  ],
- tip:'Tưởng tượng và vẽ ngôi nhà mơ ước, sau đó viết 3 câu với "will/might": "My house will be on the Moon."'},
+ tip:'Tưởng tượng và vẽ ngôi nhà mơ ước, sau đó viết 3 câu với "will/might": "My house will be on the Moon."',
+ extra:[
+   ["invisible","adj","/ɪnˈvɪzəbl/","vô hình, tàng hình",["The house might have invisible walls.","An invisible robot could clean at night."]],
+   ["automatic","adj","/ˌɔːtəˈmætɪk/","tự động",["The door is automatic.","We will have automatic lights."]],
+   ["control panel","n","/kənˈtrəʊl ˈpænl/","bảng điều khiển",["The house has a smart control panel.","Press the control panel to open doors."]],
+   ["voice command","n","/vɔɪs kəˈmɑːnd/","lệnh bằng giọng nói",["Turn on lights with a voice command.","My future house uses voice commands."]],
+   ["float","v","/fləʊt/","bay lơ lửng",["The house might float in the sky.","Future cars could float above roads."]],
+   ["solar panel","n","/ˈsəʊlə ˈpænl/","tấm pin mặt trời",["Solar panels power the house.","We installed solar panels on the roof."]],
+   ["convenient","adj","/kənˈviːniənt/","tiện lợi",["Smart homes are very convenient.","It will be more convenient in the future."]],
+   ["design","v","/dɪˈzaɪn/","thiết kế",["I designed my dream house.","She designs modern buildings."]],
+   ["imagine","v","/ɪˈmædʒɪn/","tưởng tượng",["Imagine a house on the Moon!","Can you imagine living underwater?"]],
+   ["comfortable","adj","/ˈkʌmftəbl/","thoải mái",["The house will be very comfortable.","I want a comfortable bedroom."]]
+ ]},
 
 {n:11, u:'#3E9B4F', ul:'#E4F4E6', emo:'🌱', title:'Our Greener World', vi:'Thế giới xanh hơn',
  branches:[
@@ -755,7 +875,19 @@ const ALL_GRADES = {
     ["charity","n","/ˈtʃærəti/","tổ chức từ thiện",["We gave our old clothes to a charity.","The charity helps poor children.","She works for a charity."]],
   ]},
  ],
- tip:'Thử thách 1 tuần xanh: mỗi ngày làm 1 "green action" và viết lại bằng tiếng Anh vào sổ tay!'},
+ tip:'Thử thách 1 tuần xanh: mỗi ngày làm 1 "green action" và viết lại bằng tiếng Anh vào sổ tay!',
+ extra:[
+   ["compost","n, v","/ˈkɒmpɒst/","phân hữu cơ; ủ phân",["We compost fruit peels.","Compost helps plants grow."]],
+   ["single-use","adj","/ˈsɪŋɡl juːs/","dùng một lần",["Avoid single-use plastic bags.","Single-use items harm the planet."]],
+   ["clean energy","n","/kliːn ˈenədʒi/","năng lượng sạch",["Solar power is clean energy.","We should use more clean energy."]],
+   ["wildlife","n","/ˈwaɪldlaɪf/","động vật hoang dã",["The forest is home to wildlife.","We must protect wildlife."]],
+   ["carbon footprint","n","/ˈkɑːbən ˈfʊtprɪnt/","dấu chân carbon",["Walking reduces your carbon footprint.","Planting trees lowers your carbon footprint."]],
+   ["eco-friendly","adj","/ˈiːkəʊ frendli/","thân thiện với môi trường",["Use eco-friendly bags.","This product is eco-friendly."]],
+   ["conserve","v","/kənˈsɜːv/","bảo tồn, giữ gìn",["We conserve water at home.","They conserve the forest."]],
+   ["reduce waste","v","/rɪˈdjuːs weɪst/","giảm rác thải",["We reduce waste by recycling.","Reduce waste to help the Earth."]],
+   ["clean-up","n","/kliːn ʌp/","hoạt động dọn dẹp",["We joined a beach clean-up.","The clean-up removed a lot of rubbish."]],
+   ["responsible","adj","/rɪˈspɒnsəbl/","có trách nhiệm",["Be responsible for your rubbish.","We are responsible for our planet."]]
+ ]},
 
 {n:12, u:'#5B6CF0', ul:'#E8EAFD', emo:'🤖', title:'Robots', vi:'Người máy',
  branches:[
@@ -788,7 +920,19 @@ const ALL_GRADES = {
     ["important","adj","/ɪmˈpɔːtnt/","quan trọng",["Robots will play an important part in our lives.","Water is important for life.","This is an important lesson."]],
   ]},
  ],
- tip:'Thiết kế robot của riêng em: đặt tên, chọn loại robot và viết 3 câu "My robot can…" về khả năng của nó.'},
+ tip:'Thiết kế robot của riêng em: đặt tên, chọn loại robot và viết 3 câu "My robot can…" về khả năng của nó.',
+ extra:[
+   ["sensor","n","/ˈsensə/","cảm biến",["The robot uses sensors to see.","Sensors detect heat and light."]],
+   ["battery","n","/ˈbætəri/","pin",["The robot has a strong battery.","Charge the battery every night."]],
+   ["remote-controlled","adj","/rɪˈməʊt kənˈtrəʊld/","điều khiển từ xa",["It is a remote-controlled toy car.","The robot is remote-controlled."]],
+   ["artificial","adj","/ˌɑːtɪˈfɪʃl/","nhân tạo",["It has artificial intelligence.","The flowers are artificial."]],
+   ["invent","v","/ɪnˈvent/","phát minh",["Scientists invent new robots.","Who invented the first robot?"]],
+   ["program","v","/ˈprəʊɡræm/","lập trình",["Engineers program the robot to talk.","I programmed a simple game."]],
+   ["assist","v","/əˈsɪst/","hỗ trợ, giúp đỡ",["The robot assists doctors in surgery.","It assists with daily chores."]],
+   ["obey","v","/əˈbeɪ/","tuân theo",["The robot obeys simple commands.","It obeys spoken commands."]],
+   ["mechanical","adj","/məˈkænɪkl/","thuộc về máy móc, cơ khí",["The arm is a mechanical part.","It has a mechanical structure."]],
+   ["advanced","adj","/ədˈvɑːnst/","tiên tiến",["This is an advanced robot.","Advanced technology helps humans."]]
+ ]},
 ],
   7: [
 {n:1, u:'#EF476F', ul:'#FFE9EE', emo:'🎨', title:'Hobbies', vi:'Sở thích',
@@ -813,7 +957,19 @@ const ALL_GRADES = {
     ["creative","adj","/kriˈeɪtɪv/","sáng tạo",["Painting is a creative hobby.","He is a creative person."]],
   ]},
  ],
- tip:'Nhớ quy tắc: enjoy / love / like / hate / dislike + V-ing. Ví dụ: "I enjoy reading."'},
+ tip:'Nhớ quy tắc: enjoy / love / like / hate / dislike + V-ing. Ví dụ: "I enjoy reading."',
+ extra:[
+   ["origami","n","/ˌɒrɪˈɡɑːmi/","nghệ thuật gấp giấy Nhật Bản",["She enjoys origami as a hobby.","We made a paper crane with origami."]],
+   ["knitting","n","/ˈnɪtɪŋ/","đan len",["Knitting keeps grandma busy.","She learned knitting from her mother."]],
+   ["puzzle","n","/ˈpʌzl/","trò chơi ghép hình",["We solved a big puzzle together.","Puzzles are good for the brain."]],
+   ["stamp collecting","n","/ˈstæmp kəˈlektɪŋ/","sưu tầm tem",["Stamp collecting is his hobby.","He has stamps from many countries."]],
+   ["fishing","n","/ˈfɪʃɪŋ/","câu cá",["My dad enjoys fishing at weekends.","Fishing is a relaxing hobby."]],
+   ["passion","n","/ˈpæʃn/","niềm đam mê",["Painting is her true passion.","He follows his passion for music."]],
+   ["leisure","n","/ˈleʒə/","thời gian rảnh, giải trí",["We spend our leisure time outdoors.","Leisure activities help us relax."]],
+   ["talented","adj","/ˈtæləntɪd/","có tài năng",["She is talented at drawing.","He is a talented young musician."]],
+   ["boring","adj","/ˈbɔːrɪŋ/","nhàm chán",["Watching TV all day is boring.","I find stamp collecting boring."]],
+   ["take up","v","/teɪk ʌp/","bắt đầu (một sở thích)",["I took up painting last year.","She took up yoga recently."]]
+ ]},
 
 {n:2, u:'#F78C1F', ul:'#FFF0DC', emo:'🥗', title:'Healthy Living', vi:'Sống khoẻ mạnh',
  branches:[
@@ -838,7 +994,19 @@ const ALL_GRADES = {
     ["overweight","adj","/ˌəʊvəˈweɪt/","thừa cân",["Too much fast food makes you overweight.","He was overweight last year."]],
   ]},
  ],
- tip:'Dùng should / shouldn\u2019t để khuyên: "You should eat more vegetables." / "You shouldn\u2019t eat too much sugar."'},
+ tip:'Dùng should / shouldn\u2019t để khuyên: "You should eat more vegetables." / "You shouldn\u2019t eat too much sugar."',
+ extra:[
+   ["nutrient","n","/ˈnjuːtriənt/","chất dinh dưỡng",["Vegetables have many nutrients.","Our bodies need different nutrients."]],
+   ["protein","n","/ˈprəʊtiːn/","chất đạm",["Meat and eggs contain protein.","Protein helps build muscles."]],
+   ["obesity","n","/əʊˈbiːsəti/","bệnh béo phì",["Obesity is a growing problem.","Too much sugar can cause obesity."]],
+   ["allergy","n","/ˈælədʒi/","dị ứng",["She has a nut allergy.","Food allergies can be dangerous."]],
+   ["symptom","n","/ˈsɪmptəm/","triệu chứng",["A headache is a common symptom.","See a doctor if symptoms continue."]],
+   ["treatment","n","/ˈtriːtmənt/","sự điều trị",["The treatment made him feel better.","Rest is the best treatment for flu."]],
+   ["diet","n","/ˈdaɪət/","chế độ ăn",["A balanced diet keeps you healthy.","He is on a strict diet."]],
+   ["stay fit","v","/steɪ fɪt/","giữ dáng, giữ sức khoẻ",["Exercise helps you stay fit.","She swims to stay fit."]],
+   ["cut down on","v","/kʌt daʊn ɒn/","giảm bớt",["Cut down on sugary drinks.","He cut down on fast food."]],
+   ["boost","v","/buːst/","tăng cường",["Fruit boosts your immune system.","Sleep boosts your energy."]]
+ ]},
 
 {n:3, u:'#06A77D', ul:'#E0F5EE', emo:'🤝', title:'Community Service', vi:'Phục vụ cộng đồng',
  branches:[
@@ -860,7 +1028,19 @@ const ALL_GRADES = {
     ["meaningful","adj","/ˈmiːnɪŋfl/","ý nghĩa",["Helping others is meaningful.","It was a meaningful day."]],
   ]},
  ],
- tip:'Ôn thì hiện tại hoàn thành: "We have helped many people." (đã và vẫn đang tiếp tục).'},
+ tip:'Ôn thì hiện tại hoàn thành: "We have helped many people." (đã và vẫn đang tiếp tục).',
+ extra:[
+   ["donation","n","/dəʊˈneɪʃn/","sự quyên góp",["We made a donation to the school.","Donations help poor families."]],
+   ["fundraiser","n","/ˈfʌndreɪzə/","hoạt động gây quỹ",["The club held a fundraiser.","We organised a charity fundraiser."]],
+   ["shelter","n","/ˈʃeltə/","nơi trú ẩn",["The shelter helps homeless people.","Volunteers work at the animal shelter."]],
+   ["orphan","n","/ˈɔːfən/","trẻ mồ côi",["They support orphans in the village.","The orphan was adopted by a kind family."]],
+   ["generous","adj","/ˈdʒenərəs/","hào phóng",["She is very generous with her time.","He made a generous donation."]],
+   ["contribute","v","/kənˈtrɪbjuːt/","đóng góp",["Everyone can contribute to the community.","We contributed food and clothes."]],
+   ["assist","v","/əˈsɪst/","hỗ trợ, giúp đỡ",["Volunteers assist elderly people.","She assists at the local clinic."]],
+   ["awareness","n","/əˈweənəs/","nhận thức",["The event raises awareness about hunger.","We need more public awareness."]],
+   ["benefit","v","/ˈbenɪfɪt/","mang lại lợi ích",["This project benefits the whole village.","Everyone benefits from volunteering."]],
+   ["in need","adj","/ɪn niːd/","gặp khó khăn, cần giúp đỡ",["We help families in need.","Children in need deserve support."]]
+ ]},
 
 {n:4, u:'#118AB2', ul:'#E2F3FA', emo:'🎵', title:'Music and Arts', vi:'Âm nhạc và nghệ thuật',
  branches:[
@@ -883,7 +1063,19 @@ const ALL_GRADES = {
     ["famous","adj","/ˈfeɪməs/","nổi tiếng",["Van Gogh is a famous painter.","This is a famous song."]],
   ]},
  ],
- tip:'Ôn so sánh hơn/nhất: "This song is more popular than that one." / "She is the most talented in the class."'},
+ tip:'Ôn so sánh hơn/nhất: "This song is more popular than that one." / "She is the most talented in the class."',
+ extra:[
+   ["orchestra","n","/ˈɔːkɪstrə/","dàn nhạc",["The orchestra played beautifully.","She plays violin in an orchestra."]],
+   ["rhythm","n","/ˈrɪðəm/","nhịp điệu",["The song has a fast rhythm.","Dance to the rhythm of the music."]],
+   ["melody","n","/ˈmelədi/","giai điệu",["The melody is soft and sweet.","I love the melody of this song."]],
+   ["sculpture","n","/ˈskʌlptʃə/","tác phẩm điêu khắc",["The sculpture stands in the park.","She made a clay sculpture."]],
+   ["exhibition","n","/ˌeksɪˈbɪʃn/","triển lãm",["We visited an art exhibition.","The exhibition shows local artists' work."]],
+   ["masterpiece","n","/ˈmɑːstəpiːs/","kiệt tác",["The Mona Lisa is a masterpiece.","This song is his masterpiece."]],
+   ["skilled","adj","/skɪld/","lành nghề, khéo léo",["She is a skilled painter.","Skilled musicians practise every day."]],
+   ["inspire","v","/ɪnˈspaɪə/","truyền cảm hứng",["The artist inspires young students.","Music inspires me to write."]],
+   ["compose","v","/kəmˈpəʊz/","sáng tác",["He composes his own songs.","She composed a beautiful melody."]],
+   ["artistic","adj","/ɑːˈtɪstɪk/","có tính nghệ thuật",["She has an artistic talent.","The design is very artistic."]]
+ ]},
 
 {n:5, u:'#0FA3B1', ul:'#E0F6F8', emo:'🍜', title:'Food and Drink', vi:'Đồ ăn và thức uống',
  branches:[
@@ -906,7 +1098,19 @@ const ALL_GRADES = {
     ["a slice of","","/ə slaɪs əv/","một lát/miếng",["I ate a slice of bread.","Can I have a slice of cake?"]],
   ]},
  ],
- tip:'Đếm được → How many? (eggs). Không đếm được → How much? (water, rice). Dùng some/any/a lot of.'},
+ tip:'Đếm được → How many? (eggs). Không đếm được → How much? (water, rice). Dùng some/any/a lot of.',
+ extra:[
+   ["nutritious","adj","/njuˈtrɪʃəs/","bổ dưỡng",["Fruit is nutritious.","We should eat nutritious food."]],
+   ["appetite","n","/ˈæpɪtaɪt/","sự thèm ăn",["Exercise gives you a good appetite.","He lost his appetite when sick."]],
+   ["leftovers","n","/ˈleftəʊvəz/","đồ ăn thừa",["We ate the leftovers for lunch.","Don't waste the leftovers."]],
+   ["snack","n","/snæk/","đồ ăn vặt",["I had a snack after school.","Chips are a popular snack."]],
+   ["stir-fry","v, n","/ˈstɜː fraɪ/","xào; món xào",["Mum stir-fried the vegetables.","We had a chicken stir-fry."]],
+   ["steam","v","/stiːm/","hấp",["Steam the fish for ten minutes.","Steamed rice is healthy."]],
+   ["ripe","adj","/raɪp/","chín (trái cây)",["The mango is ripe and sweet.","Pick the fruit when it is ripe."]],
+   ["sour","adj","/ˈsaʊə/","chua",["The lemon tastes sour.","This soup is a bit sour."]],
+   ["bland","adj","/blænd/","nhạt (không gia vị)",["The soup tasted bland.","Add salt; it's too bland."]],
+   ["mouth-watering","adj","/ˈmaʊθ wɔːtərɪŋ/","hấp dẫn (món ăn)",["The cake looks mouth-watering.","What a mouth-watering smell!"]]
+ ]},
 
 {n:6, u:'#D62839', ul:'#FDE6E6', emo:'🏫', title:'A Visit to a School', vi:'Tham quan một ngôi trường',
  branches:[
@@ -928,7 +1132,19 @@ const ALL_GRADES = {
     ["overseas","adj","/ˌəʊvəˈsiːz/","ở nước ngoài",["He studies overseas.","They have overseas students."]],
   ]},
  ],
- tip:'Ôn so sánh bằng: "My school is as big as yours." Ôn từ chỉ số lượng: a few / a little.'},
+ tip:'Ôn so sánh bằng: "My school is as big as yours." Ôn từ chỉ số lượng: a few / a little.',
+ extra:[
+   ["curriculum","n","/kəˈrɪkjələm/","chương trình học",["The school has a modern curriculum.","English is part of the curriculum."]],
+   ["extracurricular","adj","/ˌekstrəkəˈrɪkjələ/","ngoại khoá",["The school offers extracurricular clubs.","She joins extracurricular activities."]],
+   ["dormitory","n","/ˈdɔːmətri/","kí túc xá",["Students live in the dormitory.","The dormitory has ten rooms."]],
+   ["principal","n","/ˈprɪnsəpl/","hiệu trưởng",["The principal welcomed the visitors.","We met the school principal."]],
+   ["scholarship","n","/ˈskɒləʃɪp/","học bổng",["She won a scholarship to study abroad.","The scholarship covers all fees."]],
+   ["timetable","n","/ˈtaɪmteɪbl/","thời khoá biểu",["Check the timetable for class times.","Our timetable is quite busy."]],
+   ["strict","adj","/strɪkt/","nghiêm khắc",["The teacher is strict but fair.","Rules here are strict."]],
+   ["well-equipped","adj","/ˌwel ɪˈkwɪpt/","trang bị đầy đủ",["The lab is well-equipped.","It is a well-equipped classroom."]],
+   ["enrol","v","/ɪnˈrəʊl/","ghi danh, nhập học",["I enrolled at this school last year.","She enrolled in the music class."]],
+   ["graduate","v","/ˈɡrædʒueɪt/","tốt nghiệp",["He will graduate next year.","She graduated with top marks."]]
+ ]},
 
 {n:7, u:'#7B5EA7', ul:'#EFE9F8', emo:'🚦', title:'Traffic', vi:'Giao thông',
  branches:[
@@ -951,7 +1167,19 @@ const ALL_GRADES = {
     ["dangerous","adj","/ˈdeɪndʒərəs/","nguy hiểm",["Crossing here is dangerous.","Fast driving is dangerous."]],
   ]},
  ],
- tip:'Ôn "used to" (thói quen quá khứ): "People used to travel by bicycle." Và must / have to để nói quy định.'},
+ tip:'Ôn "used to" (thói quen quá khứ): "People used to travel by bicycle." Và must / have to để nói quy định.',
+ extra:[
+   ["congestion","n","/kənˈdʒestʃən/","sự tắc nghẽn",["Traffic congestion is bad at 5 p.m.","Congestion wastes a lot of time."]],
+   ["overtake","v","/ˌəʊvəˈteɪk/","vượt (xe)",["Don't overtake on a bend.","The car overtook us quickly."]],
+   ["speed limit","n","/ˈspiːd lɪmɪt/","tốc độ giới hạn",["Keep to the speed limit.","The speed limit here is 50 km/h."]],
+   ["fine","n, v","/faɪn/","tiền phạt; phạt tiền",["He got a fine for speeding.","Police fined the driver."]],
+   ["seatbelt","n","/ˈsiːtbelt/","dây an toàn",["Always wear your seatbelt.","The seatbelt saved his life."]],
+   ["intersection","n","/ˌɪntəˈsekʃn/","giao lộ",["Turn left at the intersection.","The accident happened at the intersection."]],
+   ["licence","n","/ˈlaɪsəns/","bằng lái xe",["You need a licence to drive.","He got his driving licence."]],
+   ["overcrowded","adj","/ˌəʊvəˈkraʊdɪd/","quá tải, chật kín",["The bus was overcrowded.","Roads are overcrowded at rush hour."]],
+   ["give way","v","/ɡɪv weɪ/","nhường đường",["Cars must give way to pedestrians.","Give way to traffic on the right."]],
+   ["public transport","n","/ˈpʌblɪk trænspɔːt/","phương tiện công cộng",["We use public transport to save money.","Public transport reduces traffic jams."]]
+ ]},
 
 {n:8, u:'#F25C05', ul:'#FEEBDD', emo:'🎬', title:'Films', vi:'Phim ảnh',
  branches:[
@@ -974,7 +1202,19 @@ const ALL_GRADES = {
     ["boring","adj","/ˈbɔːrɪŋ/","nhàm chán",["The film was long and boring.","I found it boring."]],
   ]},
  ],
- tip:'Ôn although / however để nối câu trái ý: "Although it was long, I liked it." Chú ý -ed (cảm thấy) vs -ing (gây ra).'},
+ tip:'Ôn although / however để nối câu trái ý: "Although it was long, I liked it." Chú ý -ed (cảm thấy) vs -ing (gây ra).',
+ extra:[
+   ["screenplay","n","/ˈskriːnpleɪ/","kịch bản phim",["He wrote the screenplay himself.","The screenplay won an award."]],
+   ["soundtrack","n","/ˈsaʊndtræk/","nhạc phim",["The soundtrack is beautiful.","I downloaded the movie soundtrack."]],
+   ["subtitle","n","/ˈsʌbtaɪtl/","phụ đề",["I watched it with English subtitles.","Turn on the subtitles, please."]],
+   ["sequel","n","/ˈsiːkwəl/","phần tiếp theo (phim)",["The sequel is even better.","They are filming a sequel."]],
+   ["blockbuster","n","/ˈblɒkbʌstə/","phim bom tấn",["It was the summer's biggest blockbuster.","The blockbuster made millions."]],
+   ["cast","n","/kɑːst/","dàn diễn viên",["The cast did an amazing job.","The film has a large cast."]],
+   ["genre","n","/ˈʒɒnrə/","thể loại",["Comedy is my favourite genre.","This film mixes two genres."]],
+   ["thrilling","adj","/ˈθrɪlɪŋ/","hồi hộp, gay cấn",["The chase scene was thrilling.","It was a thrilling adventure film."]],
+   ["touching","adj","/ˈtʌtʃɪŋ/","cảm động",["The ending was touching.","It was a touching love story."]],
+   ["release","v","/rɪˈliːs/","phát hành (phim)",["The film releases next month.","They released the trailer online."]]
+ ]},
 
 {n:9, u:'#0F7FBF', ul:'#E1F0FA', emo:'🎊', title:'Festivals Around the World', vi:'Lễ hội khắp thế giới',
  branches:[
@@ -997,7 +1237,19 @@ const ALL_GRADES = {
     ["spectacular","adj","/spekˈtækjələ/","ngoạn mục",["The show was spectacular.","It was a spectacular parade."]],
   ]},
  ],
- tip:'Ôn câu hỏi Wh- về lễ hội: When/Where does it take place? What do people do? Ôn từ nối first, then, after that.'},
+ tip:'Ôn câu hỏi Wh- về lễ hội: When/Where does it take place? What do people do? Ôn từ nối first, then, after that.',
+ extra:[
+   ["float","n","/fləʊt/","xe hoa, xe diễu hành",["Colourful floats moved down the street.","Each float had a theme."]],
+   ["mask","n","/mɑːsk/","mặt nạ",["Children wear masks at the festival.","She painted a colourful mask."]],
+   ["feast","n","/fiːst/","bữa tiệc, đại tiệc",["We had a big feast at the festival.","The feast lasted all night."]],
+   ["carnival","n","/ˈkɑːnɪvl/","lễ hội hoá trang",["Rio's carnival is world-famous.","We danced at the carnival."]],
+   ["float down the street","v","/fləʊt daʊn ðə striːt/","diễu hành qua phố",["The dragon dance floated down the street.","Performers floated down the street in costume."]],
+   ["gather","v","/ˈɡæðə/","tụ họp",["Families gather to celebrate together.","People gather in the town square."]],
+   ["symbolise","v","/ˈsɪmbəlaɪz/","tượng trưng cho",["The lantern symbolises hope.","Red symbolises luck in Viet Nam."]],
+   ["light up","v","/laɪt ʌp/","thắp sáng",["Fireworks light up the sky.","Lanterns light up the streets."]],
+   ["custom","n","/ˈkʌstəm/","phong tục",["It is an old festival custom.","Every region has its own customs."]],
+   ["colourful","adj","/ˈkʌləfl/","sặc sỡ, đầy màu sắc",["The costumes were very colourful.","It was a colourful celebration."]]
+ ]},
 
 {n:10, u:'#06D6A0', ul:'#DFF9F0', emo:'⚡', title:'Energy Sources', vi:'Các nguồn năng lượng',
  branches:[
@@ -1020,7 +1272,19 @@ const ALL_GRADES = {
     ["limited","adj","/ˈlɪmɪtɪd/","có hạn",["Fossil fuels are limited.","We have limited time."]],
   ]},
  ],
- tip:'Ôn thì tương lai đơn (will) để dự đoán: "We will use more solar energy in the future."'},
+ tip:'Ôn thì tương lai đơn (will) để dự đoán: "We will use more solar energy in the future."',
+ extra:[
+   ["fossil fuel","n","/ˈfɒsl fjuːəl/","nhiên liệu hoá thạch",["Coal and oil are fossil fuels.","Fossil fuels cause pollution."]],
+   ["hydropower","n","/ˈhaɪdrəʊpaʊə/","thuỷ điện",["The dam produces hydropower.","Hydropower is a clean energy source."]],
+   ["nuclear power","n","/ˈnjuːkliə paʊə/","năng lượng hạt nhân",["Nuclear power is very strong.","Some countries rely on nuclear power."]],
+   ["turbine","n","/ˈtɜːbaɪn/","tua-bin",["Wind turbines generate electricity.","The turbine spins in the wind."]],
+   ["consumption","n","/kənˈsʌmpʃn/","sự tiêu thụ",["Energy consumption is rising.","We must reduce our consumption."]],
+   ["efficient","adj","/ɪˈfɪʃnt/","hiệu quả",["LED lights are more efficient.","We need efficient energy use."]],
+   ["waste","v","/weɪst/","lãng phí",["Don't waste electricity.","We waste too much water."]],
+   ["insulate","v","/ˈɪnsjuleɪt/","cách nhiệt",["Insulate your house to save energy.","The walls are well insulated."]],
+   ["conserve","v","/kənˈsɜːv/","tiết kiệm, bảo tồn",["We should conserve energy.","They conserve water in summer."]],
+   ["depletion","n","/dɪˈpliːʃn/","sự cạn kiệt",["Depletion of oil is a concern.","Resource depletion harms the planet."]]
+ ]},
 
 {n:11, u:'#3E9B4F', ul:'#E4F4E6', emo:'🚀', title:'Travelling in the Future', vi:'Du hành trong tương lai',
  branches:[
@@ -1042,7 +1306,19 @@ const ALL_GRADES = {
     ["imagine","v","/ɪˈmædʒɪn/","tưởng tượng",["Imagine flying to school!","Can you imagine life on Mars?"]],
   ]},
  ],
- tip:'Ôn will (chắc chắn) và might (có thể): "We will travel faster." / "We might live on the Moon."'},
+ tip:'Ôn will (chắc chắn) và might (có thể): "We will travel faster." / "We might live on the Moon."',
+ extra:[
+   ["hologram","n","/ˈhɒləɡræm/","hình ảnh ba chiều",["We watched a hologram show.","Holograms may replace screens."]],
+   ["autonomous","adj","/ɔːˈtɒnəməs/","tự động, tự hành",["Autonomous cars need no drivers.","The robot is fully autonomous."]],
+   ["flying taxi","n","/ˈflaɪɪŋ ˈtæksi/","taxi bay",["A flying taxi could beat traffic.","We may travel by flying taxi soon."]],
+   ["magnetic levitation","n","/mæɡˈnetɪk ˌlevɪˈteɪʃn/","đệm từ trường",["Maglev trains use magnetic levitation.","Magnetic levitation makes trains very fast."]],
+   ["capsule","n","/ˈkæpsjuːl/","khoang, cabin",["Passengers sit in a small capsule.","The capsule travels through a tube."]],
+   ["commute","v","/kəˈmjuːt/","đi làm/học xa",["We may commute by flying car.","She commutes to work by train."]],
+   ["prototype","n","/ˈprəʊtətaɪp/","mẫu thử",["Engineers built a flying-car prototype.","The prototype was tested last year."]],
+   ["futuristic","adj","/ˌfjuːtʃəˈrɪstɪk/","thuộc tương lai, hiện đại",["The city looks futuristic.","It has a futuristic design."]],
+   ["sustainable","adj","/səˈsteɪnəbl/","bền vững",["We need sustainable transport.","Sustainable travel protects the planet."]],
+   ["innovation","n","/ˌɪnəˈveɪʃn/","sự đổi mới, sáng tạo",["Innovation drives new transport.","This is a great innovation."]]
+ ]},
 
 {n:12, u:'#5B6CF0', ul:'#E8EAFD', emo:'🌍', title:'English-Speaking Countries', vi:'Các nước nói tiếng Anh',
  branches:[
@@ -1065,7 +1341,19 @@ const ALL_GRADES = {
     ["discover","v","/dɪˈskʌvə/","khám phá ra",["We discovered many new places.","Tourists discover local culture."]],
   ]},
  ],
- tip:'Ôn so sánh hơn/nhất về các nước: "Canada is larger than the UK." / "It is one of the largest countries."'},
+ tip:'Ôn so sánh hơn/nhất về các nước: "Canada is larger than the UK." / "It is one of the largest countries."',
+ extra:[
+   ["commonwealth","n","/ˈkɒmənwelθ/","khối thịnh vượng chung",["Australia is part of the Commonwealth.","The Commonwealth has many member countries."]],
+   ["indigenous people","n","/ɪnˈdɪdʒənəs ˈpiːpl/","người bản địa",["Indigenous people have unique customs.","We learned about indigenous culture."]],
+   ["immigrant","n","/ˈɪmɪɡrənt/","người nhập cư",["Many immigrants live in big cities.","The immigrant learned English quickly."]],
+   ["heritage","n","/ˈherɪtɪdʒ/","di sản văn hoá",["It is a proud national heritage.","They protect their cultural heritage."]],
+   ["national anthem","n","/ˈnæʃnəl ˈænθəm/","quốc ca",["We sang the national anthem.","Every country has a national anthem."]],
+   ["parliament","n","/ˈpɑːləmənt/","quốc hội",["The parliament passed a new law.","Parliament meets in the capital."]],
+   ["dialect","n","/ˈdaɪəlekt/","phương ngữ",["Scottish English has its own dialect.","Every region has a dialect."]],
+   ["diverse","adj","/daɪˈvɜːs/","đa dạng",["The UK has a diverse population.","It is a culturally diverse country."]],
+   ["continent","n","/ˈkɒntɪnənt/","châu lục",["Australia is both a country and a continent.","Africa is a large continent."]],
+   ["overseas","adj, adv","/ˌəʊvəˈsiːz/","ở nước ngoài",["She studies overseas.","Many students go overseas to learn English."]]
+ ]},
 ],
   8: [
 {n:1, u:'#EF476F', ul:'#FFE9EE', emo:'🎮', title:'Leisure Time', vi:'Thời gian rảnh',
@@ -1089,7 +1377,19 @@ const ALL_GRADES = {
     ["enjoyable","adj","/ɪnˈdʒɔɪəbl/","thú vị",["The trip was very enjoyable.","We had an enjoyable evening."]],
   ]},
  ],
- tip:'Ôn V-ing / to-V sau động từ: enjoy/love/hate + V-ing; want/decide/hope + to-V.'},
+ tip:'Ôn V-ing / to-V sau động từ: enjoy/love/hate + V-ing; want/decide/hope + to-V.',
+ extra:[
+   ["free time","n","/friː taɪm/","thời gian rảnh",["I spend my free time reading.","What do you do in your free time?"]],
+   ["chat","v","/tʃæt/","trò chuyện, nhắn tin",["We chat online every evening.","She chats with friends after school."]],
+   ["collect","v","/kəˈlekt/","sưu tầm",["He collects old coins.","I collect stamps from other countries."]],
+   ["puzzle","n","/ˈpʌzl/","trò chơi ghép hình",["We solved a jigsaw puzzle.","Puzzles improve thinking skills."]],
+   ["sketch","v","/sketʃ/","phác hoạ, vẽ nhanh",["She sketches people in the park.","He sketched a quick drawing."]],
+   ["gather","v","/ˈɡæðə/","tụ họp",["Friends gather to play board games.","We gather every Sunday."]],
+   ["idle","adj","/ˈaɪdl/","nhàn rỗi, rảnh rỗi",["Don't stay idle; try a hobby.","He has little idle time."]],
+   ["pastime","n","/ˈpɑːstaɪm/","thú tiêu khiển",["Fishing is a relaxing pastime.","Reading is her favourite pastime."]],
+   ["indulge","v","/ɪnˈdʌldʒ/","thoả thích, đắm mình vào",["I indulge in painting on weekends.","She indulges in her hobby every day."]],
+   ["get together","v","/ˌɡet təˈɡeðə/","tụ tập, gặp gỡ",["We get together to play games.","Let's get together this weekend."]]
+ ]},
 
 {n:2, u:'#F78C1F', ul:'#FFF0DC', emo:'🌾', title:'Life in the Countryside', vi:'Cuộc sống ở nông thôn',
  branches:[
@@ -1112,7 +1412,19 @@ const ALL_GRADES = {
     ["convenient","adj","/kənˈviːniənt/","tiện lợi",["City life is more convenient.","The new road is very convenient."]],
   ]},
  ],
- tip:'Ôn so sánh hơn của tính từ & trạng từ: "Life here is quieter." / "He works harder than me."'},
+ tip:'Ôn so sánh hơn của tính từ & trạng từ: "Life here is quieter." / "He works harder than me."',
+ extra:[
+   ["farmer","n","/ˈfɑːmə/","nông dân",["The farmer grows rice.","Farmers work hard every season."]],
+   ["irrigation","n","/ˌɪrɪˈɡeɪʃn/","hệ thống tưới tiêu",["Irrigation helps the crops grow.","The village built a new irrigation system."]],
+   ["plough","n, v","/plaʊ/","cái cày; cày ruộng",["The buffalo pulls the plough.","Farmers plough the field before planting."]],
+   ["haystack","n","/ˈheɪstæk/","đống rơm",["Children play near the haystack.","A haystack stood by the barn."]],
+   ["scarecrow","n","/ˈskeəkrəʊ/","bù nhìn",["The scarecrow keeps birds away.","We made a scarecrow for the field."]],
+   ["shepherd","n","/ˈʃepəd/","người chăn cừu",["The shepherd watches his sheep.","A shepherd walks with his dog."]],
+   ["rustic","adj","/ˈrʌstɪk/","mộc mạc, thôn dã",["The house has a rustic style.","We enjoyed the rustic scenery."]],
+   ["idyllic","adj","/ɪˈdɪlɪk/","thanh bình, thơ mộng",["The village looks idyllic in spring.","It was an idyllic countryside scene."]],
+   ["self-sufficient","adj","/ˌself səˈfɪʃnt/","tự cung tự cấp",["The family is self-sufficient with their farm.","Rural life can be self-sufficient."]],
+   ["barn","n","/bɑːn/","kho thóc, chuồng trại",["The cattle sleep in the barn.","Hay is stored in the barn."]]
+ ]},
 
 {n:3, u:'#06A77D', ul:'#E0F5EE', emo:'🧑\u200d🤝\u200d🧑', title:'Teenagers', vi:'Tuổi thiếu niên',
  branches:[
@@ -1134,7 +1446,19 @@ const ALL_GRADES = {
     ["talented","adj","/ˈtæləntɪd/","tài năng",["He is a talented young artist.","Many teens are talented in music."]],
   ]},
  ],
- tip:'Ôn câu hỏi Wh- và động từ khuyết thiếu should để khuyên bạn bè.'},
+ tip:'Ôn câu hỏi Wh- và động từ khuyết thiếu should để khuyên bạn bè.',
+ extra:[
+   ["adolescent","n","/ˌædəˈlesnt/","thanh thiếu niên",["Adolescents face many changes.","She works with adolescents at school."]],
+   ["peer pressure","n","/ˈpɪə preʃə/","áp lực từ bạn bè",["Teens often feel peer pressure.","Don't give in to peer pressure."]],
+   ["curfew","n","/ˈkɜːfjuː/","giờ giới nghiêm",["My curfew is 9 p.m.","Parents set a curfew for teens."]],
+   ["mature","adj","/məˈtʃʊə/","chín chắn, trưởng thành",["She is mature for her age.","He gave a mature answer."]],
+   ["rebellious","adj","/rɪˈbeljəs/","nổi loạn",["Some teens act rebellious.","He went through a rebellious phase."]],
+   ["identity","n","/aɪˈdentəti/","bản sắc, cá tính",["Teens search for their identity.","Music is part of her identity."]],
+   ["role model","n","/ˈrəʊl mɒdl/","tấm gương",["My mother is my role model.","Athletes are role models for children."]],
+   ["self-esteem","n","/ˌself ɪˈstiːm/","lòng tự trọng",["Sport builds self-esteem.","Praise improves a child's self-esteem."]],
+   ["curious","adj","/ˈkjʊəriəs/","tò mò",["Teenagers are curious about the world.","She is curious about science."]],
+   ["grow up","v","/ˈɡrəʊ ʌp/","trưởng thành, lớn lên",["Children grow up fast.","I grew up in a small town."]]
+ ]},
 
 {n:4, u:'#118AB2', ul:'#E2F3FA', emo:'🧣', title:'Ethnic Groups of Viet Nam', vi:'Các dân tộc Việt Nam',
  branches:[
@@ -1157,7 +1481,19 @@ const ALL_GRADES = {
     ["diverse","adj","/daɪˈvɜːs/","đa dạng",["Viet Nam has a diverse culture.","The country is culturally diverse."]],
   ]},
  ],
- tip:'Ôn câu hỏi với How + tính từ/trạng từ: How many? How long? How often? và so sánh nhất.'},
+ tip:'Ôn câu hỏi với How + tính từ/trạng từ: How many? How long? How often? và so sánh nhất.',
+ extra:[
+   ["indigenous","adj","/ɪnˈdɪdʒənəs/","bản địa",["These are indigenous plants.","Indigenous people keep old customs."]],
+   ["heritage","n","/ˈherɪtɪdʒ/","di sản",["We protect our cultural heritage.","It is a proud heritage."]],
+   ["dialect","n","/ˈdaɪəlekt/","phương ngữ, tiếng nói riêng",["Each group speaks its own dialect.","The dialect is hard to understand."]],
+   ["embroidery","n","/ɪmˈbrɔɪdəri/","đồ thêu",["She sells beautiful embroidery.","Embroidery takes great skill."]],
+   ["brocade","n","/brəˈkeɪd/","vải thổ cẩm",["Brocade cloth has bright patterns.","They weave brocade by hand."]],
+   ["gong","n","/ɡɒŋ/","cồng chiêng",["The gong is played at festivals.","Central Highlands people play the gong."]],
+   ["ritual","n","/ˈrɪtʃuəl/","nghi lễ",["The ritual takes place at dawn.","It is an ancient ritual."]],
+   ["preserve","v","/prɪˈzɜːv/","bảo tồn",["We must preserve local customs.","They preserve their traditional dress."]],
+   ["distinct","adj","/dɪˈstɪŋkt/","riêng biệt, khác biệt",["Each group has a distinct culture.","They have distinct traditions."]],
+   ["highland","n","/ˈhaɪlənd/","vùng cao nguyên",["Many ethnic groups live in the highlands.","The highland scenery is beautiful."]]
+ ]},
 
 {n:5, u:'#D62839', ul:'#FDE6E6', emo:'🎎', title:'Our Customs and Traditions', vi:'Phong tục và truyền thống',
  branches:[
@@ -1179,7 +1515,19 @@ const ALL_GRADES = {
     ["taboo","n","/təˈbuː/","điều cấm kị",["It is a taboo to point at people.","Every culture has its taboos."]],
   ]},
  ],
- tip:'Ôn should/shouldn\u2019t và must/have to để nói về điều nên làm và quy tắc: "You should take off your shoes."'},
+ tip:'Ôn should/shouldn\u2019t và must/have to để nói về điều nên làm và quy tắc: "You should take off your shoes."',
+ extra:[
+   ["custom","n","/ˈkʌstəm/","phong tục",["It is an old custom.","We follow local customs."]],
+   ["belief","n","/bɪˈliːf/","niềm tin, tín ngưỡng",["This belief is centuries old.","Beliefs vary between cultures."]],
+   ["worship","v","/ˈwɜːʃɪp/","thờ cúng",["People worship their ancestors.","They worship at the temple."]],
+   ["shrine","n","/ʃraɪn/","miếu, đền thờ nhỏ",["The shrine is on the hill.","We visited a small shrine."]],
+   ["incense","n","/ˈɪnsens/","hương, nhang",["They burn incense at the altar.","The smell of incense filled the room."]],
+   ["lucky charm","n","/ˈlʌki tʃɑːm/","vật may mắn, bùa hộ mệnh",["She carries a lucky charm.","A lucky charm is said to bring luck."]],
+   ["etiquette","n","/ˈetɪket/","phép xã giao",["Table etiquette matters at Tet.","Good etiquette shows respect."]],
+   ["greet","v","/ɡriːt/","chào hỏi",["We greet elders with a bow.","They greeted us warmly."]],
+   ["inherit","v","/ɪnˈherɪt/","kế thừa",["We inherit customs from our ancestors.","She inherited her mother's recipes."]],
+   ["sacred","adj","/ˈseɪkrɪd/","linh thiêng",["The mountain is considered sacred.","It is a sacred ceremony."]]
+ ]},
 
 {n:6, u:'#0FA3B1', ul:'#E0F6F8', emo:'🏙️', title:'Lifestyles', vi:'Lối sống',
  branches:[
@@ -1201,7 +1549,19 @@ const ALL_GRADES = {
     ["stressful","adj","/ˈstresfl/","căng thẳng",["City life can be stressful.","It was a stressful week."]],
   ]},
  ],
- tip:'Ôn hiện tại đơn (thói quen) vs hiện tại tiếp diễn (đang xảy ra) và will cho dự định tương lai.'},
+ tip:'Ôn hiện tại đơn (thói quen) vs hiện tại tiếp diễn (đang xảy ra) và will cho dự định tương lai.',
+ extra:[
+   ["routine","n","/ruːˈtiːn/","thói quen hằng ngày",["My morning routine is simple.","Exercise is part of his routine."]],
+   ["commute","v","/kəˈmjuːt/","đi làm/học xa",["She commutes by bus every day.","He commutes two hours to work."]],
+   ["work-life balance","n","/ˈwɜːk laɪf ˈbæləns/","cân bằng công việc-cuộc sống",["A good job needs work-life balance.","She struggles with work-life balance."]],
+   ["fast-paced","adj","/ˈfɑːst peɪst/","nhịp độ nhanh",["City life is fast-paced.","He enjoys a fast-paced job."]],
+   ["laid-back","adj","/ˌleɪd ˈbæk/","thoải mái, ung dung",["Country life is laid-back.","She has a laid-back attitude."]],
+   ["habit","n","/ˈhæbɪt/","thói quen",["Reading is a good habit.","Break your bad habits."]],
+   ["thrive","v","/θraɪv/","phát triển mạnh",["Small towns can thrive too.","Her business thrives in the city."]],
+   ["settle down","v","/ˈsetl daʊn/","ổn định cuộc sống",["They settled down in a quiet town.","He wants to settle down soon."]],
+   ["hectic","adj","/ˈhektɪk/","bận rộn, hối hả",["City life can be hectic.","She has a hectic schedule."]],
+   ["leisurely","adj","/ˈleʒəli/","thong thả, nhàn nhã",["We had a leisurely walk.","He enjoys a leisurely breakfast."]]
+ ]},
 
 {n:7, u:'#7B5EA7', ul:'#EFE9F8', emo:'🌍', title:'Environmental Protection', vi:'Bảo vệ môi trường',
  branches:[
@@ -1224,7 +1584,19 @@ const ALL_GRADES = {
     ["renewable","adj","/rɪˈnjuːəbl/","tái tạo được",["Solar power is renewable.","We need renewable energy."]],
   ]},
  ],
- tip:'Ôn câu bị động: "Trees are cut down." và câu điều kiện loại 1: "If we recycle, we save resources."'},
+ tip:'Ôn câu bị động: "Trees are cut down." và câu điều kiện loại 1: "If we recycle, we save resources."',
+ extra:[
+   ["ecosystem","n","/ˈiːkəʊsɪstəm/","hệ sinh thái",["The forest is a rich ecosystem.","We protect the ecosystem."]],
+   ["carbon footprint","n","/ˈkɑːbən ˈfʊtprɪnt/","dấu chân carbon",["Reduce your carbon footprint.","Flying increases your carbon footprint."]],
+   ["conserve","v","/kənˈsɜːv/","bảo tồn, tiết kiệm",["We conserve water at home.","They conserve forests and wildlife."]],
+   ["contaminate","v","/kənˈtæmɪneɪt/","làm ô nhiễm",["Chemicals contaminate the river.","Don't contaminate the soil."]],
+   ["biodegradable","adj","/ˌbaɪəʊdɪˈɡreɪdəbl/","có thể phân huỷ sinh học",["Use biodegradable bags.","Paper is biodegradable."]],
+   ["landfill","n","/ˈlændfɪl/","bãi rác",["Rubbish goes to the landfill.","The landfill is nearly full."]],
+   ["extinct","adj","/ɪkˈstɪŋkt/","tuyệt chủng",["The species is now extinct.","Dinosaurs became extinct long ago."]],
+   ["habitat","n","/ˈhæbɪtæt/","môi trường sống",["Deforestation destroys habitats.","Protect the animals' habitat."]],
+   ["eco-friendly","adj","/ˈiːkəʊ frendli/","thân thiện với môi trường",["Use eco-friendly products.","Bikes are eco-friendly transport."]],
+   ["greenhouse gas","n","/ˈɡriːnhaʊs ɡæs/","khí nhà kính",["Cars produce greenhouse gases.","We must cut greenhouse gases."]]
+ ]},
 
 {n:8, u:'#F25C05', ul:'#FEEBDD', emo:'🛍️', title:'Shopping', vi:'Mua sắm',
  branches:[
@@ -1247,7 +1619,19 @@ const ALL_GRADES = {
     ["cheap","adj","/tʃiːp/","rẻ",["The market has cheap fruit.","These shoes were cheap."]],
   ]},
  ],
- tip:'Ôn hiện tại hoàn thành (đã từng): "Have you ever bought online?" và cấu trúc so...that / such...that.'},
+ tip:'Ôn hiện tại hoàn thành (đã từng): "Have you ever bought online?" và cấu trúc so...that / such...that.',
+ extra:[
+   ["retailer","n","/ˈriːteɪlə/","người bán lẻ",["The retailer sells clothes.","Retailers offer discounts in summer."]],
+   ["e-commerce","n","/ˈiː kɒmɜːs/","thương mại điện tử",["E-commerce is growing fast.","She shops through e-commerce sites."]],
+   ["warranty","n","/ˈwɒrənti/","bảo hành",["The phone has a two-year warranty.","Keep the warranty card."]],
+   ["haggle","v","/ˈhæɡl/","mặc cả",["We haggled over the price.","She haggled at the market."]],
+   ["clearance sale","n","/ˈklɪərəns seɪl/","đợt giảm giá xả hàng",["The shop has a clearance sale.","I bought shoes at the clearance sale."]],
+   ["impulse buying","n","/ˈɪmpʌls ˈbaɪɪŋ/","mua sắm bốc đồng",["Impulse buying wastes money.","Avoid impulse buying online."]],
+   ["loyalty card","n","/ˈlɔɪəlti kɑːd/","thẻ khách hàng thân thiết",["I use a loyalty card at the supermarket.","The loyalty card gives points."]],
+   ["price tag","n","/ˈpraɪs tæɡ/","nhãn giá",["Check the price tag first.","The price tag shows a discount."]],
+   ["browse","v","/braʊz/","xem hàng, duyệt web",["I browsed the shop for an hour.","She browses online stores."]],
+   ["consumer","n","/kənˈsjuːmə/","người tiêu dùng",["Consumers want good quality.","The law protects consumers."]]
+ ]},
 
 {n:9, u:'#0F7FBF', ul:'#E1F0FA', emo:'🌊', title:'Natural Disasters', vi:'Thiên tai',
  branches:[
@@ -1270,7 +1654,19 @@ const ALL_GRADES = {
     ["powerful","adj","/ˈpaʊəfl/","mạnh, dữ dội",["It was a powerful earthquake.","A powerful storm is coming."]],
   ]},
  ],
- tip:'Ôn quá khứ tiếp diễn kết hợp quá khứ đơn: "It was raining when the earthquake happened."'},
+ tip:'Ôn quá khứ tiếp diễn kết hợp quá khứ đơn: "It was raining when the earthquake happened."',
+ extra:[
+   ["tsunami","n","/tsuˈnɑːmi/","sóng thần",["The tsunami hit the coast.","A tsunami can be very destructive."]],
+   ["landslide","n","/ˈlændslaɪd/","sạt lở đất",["The landslide blocked the road.","Heavy rain caused a landslide."]],
+   ["typhoon","n","/taɪˈfuːn/","bão nhiệt đới",["The typhoon damaged many houses.","A strong typhoon is approaching."]],
+   ["shelter","n, v","/ˈʃeltə/","nơi trú ẩn; trú ẩn",["We found shelter from the storm.","They sheltered under a bridge."]],
+   ["warning system","n","/ˈwɔːnɪŋ ˈsɪstəm/","hệ thống cảnh báo",["The warning system saved many lives.","We need a better warning system."]],
+   ["survivor","n","/səˈvaɪvə/","người sống sót",["The survivors were rescued by boat.","Survivors told their stories."]],
+   ["casualty","n","/ˈkæʒuəlti/","người bị thương/thiệt mạng",["There were no casualties.","The storm caused many casualties."]],
+   ["aftermath","n","/ˈɑːftəmæθ/","hậu quả (sau thiên tai)",["The aftermath of the flood was terrible.","Cleanup began in the aftermath."]],
+   ["relief supplies","n","/rɪˈliːf səˈplaɪz/","hàng cứu trợ",["Relief supplies arrived quickly.","Volunteers delivered relief supplies."]],
+   ["prepare for","v","/prɪˈpeə fɔː/","chuẩn bị cho",["We prepare for storms every year.","Schools prepare for emergencies."]]
+ ]},
 
 {n:10, u:'#06D6A0', ul:'#DFF9F0', emo:'📱', title:'Communication', vi:'Giao tiếp',
  branches:[
@@ -1293,7 +1689,19 @@ const ALL_GRADES = {
     ["virtual","adj","/ˈvɜːtʃuəl/","ảo",["We had a virtual meeting.","Virtual reality is amazing."]],
   ]},
  ],
- tip:'Ôn tương lai tiếp diễn: "This time next year, we will be using new apps." và từ để hỏi + to-V.'},
+ tip:'Ôn tương lai tiếp diễn: "This time next year, we will be using new apps." và từ để hỏi + to-V.',
+ extra:[
+   ["broadband","n","/ˈbrɔːdbænd/","mạng băng thông rộng",["We have fast broadband at home.","Broadband makes video calls easy."]],
+   ["hashtag","n","/ˈhæʃtæɡ/","thẻ gắn từ khoá",["Add a hashtag to your post.","The hashtag went viral."]],
+   ["notification","n","/ˌnəʊtɪfɪˈkeɪʃn/","thông báo",["I got a notification from the app.","Turn off unnecessary notifications."]],
+   ["broadcast","v","/ˈbrɔːdkɑːst/","phát sóng",["The match was broadcast live.","They broadcast the news daily."]],
+   ["subscribe","v","/səbˈskraɪb/","đăng ký theo dõi",["I subscribed to her channel.","Subscribe to get updates."]],
+   ["livestream","n, v","/ˈlaɪvstriːm/","phát trực tiếp",["We watched the livestream.","She livestreams her cooking."]],
+   ["viral","adj","/ˈvaɪrəl/","lan truyền nhanh",["The video went viral.","It became a viral trend."]],
+   ["interact","v","/ˌɪntərˈækt/","tương tác",["Fans interact with celebrities online.","We interact through comments."]],
+   ["platform","n","/ˈplætfɔːm/","nền tảng (mạng)",["Instagram is a popular platform.","Choose the right platform to share."]],
+   ["update","v","/ʌpˈdeɪt/","cập nhật",["I updated my status.","Update the app for new features."]]
+ ]},
 
 {n:11, u:'#3E9B4F', ul:'#E4F4E6', emo:'🔬', title:'Science and Technology', vi:'Khoa học và công nghệ',
  branches:[
@@ -1316,7 +1724,19 @@ const ALL_GRADES = {
     ["useful","adj","/ˈjuːsfl/","hữu ích",["The Internet is very useful.","This app is really useful."]],
   ]},
  ],
- tip:'Ôn câu tường thuật (reported speech): "She said she liked science." và so sánh hơn/nhất.'},
+ tip:'Ôn câu tường thuật (reported speech): "She said she liked science." và so sánh hơn/nhất.',
+ extra:[
+   ["artificial intelligence","n","/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/","trí tuệ nhân tạo",["AI can solve complex problems.","Artificial intelligence powers many apps."]],
+   ["automation","n","/ˌɔːtəˈmeɪʃn/","tự động hoá",["Automation speeds up factories.","Automation replaces manual work."]],
+   ["breakthrough","n","/ˈbreɪkθruː/","bước đột phá",["It was a scientific breakthrough.","Doctors made a breakthrough discovery."]],
+   ["prototype","n","/ˈprəʊtətaɪp/","mẫu thử nghiệm",["Engineers built a prototype.","The prototype worked perfectly."]],
+   ["innovation","n","/ˌɪnəˈveɪʃn/","sự đổi mới, sáng tạo",["Innovation drives progress.","This app is a great innovation."]],
+   ["biotechnology","n","/ˌbaɪəʊtekˈnɒlədʒi/","công nghệ sinh học",["Biotechnology helps grow better crops.","She studies biotechnology."]],
+   ["nanotechnology","n","/ˌnænəʊtekˈnɒlədʒi/","công nghệ nano",["Nanotechnology is used in medicine.","Scientists research nanotechnology."]],
+   ["upgrade","v","/ʌpˈɡreɪd/","nâng cấp",["We upgraded our computers.","The software was upgraded."]],
+   ["cutting-edge","adj","/ˌkʌtɪŋ ˈedʒ/","tiên tiến nhất",["It uses cutting-edge technology.","The lab has cutting-edge tools."]],
+   ["breakthrough technology","n","/ˈbreɪkθruː tekˈnɒlədʒi/","công nghệ đột phá",["This is breakthrough technology.","Breakthrough technology changes lives."]]
+ ]},
 
 {n:12, u:'#5B6CF0', ul:'#E8EAFD', emo:'🪐', title:'Life on Other Planets', vi:'Sự sống trên các hành tinh khác',
  branches:[
@@ -1339,281 +1759,463 @@ const ALL_GRADES = {
     ["distant","adj","/ˈdɪstənt/","xa xôi",["They travelled to a distant planet.","The stars are very distant."]],
   ]},
  ],
- tip:'Ôn might/could để nói khả năng: "There might be life on other planets." và will cho tương lai.'},
+ tip:'Ôn might/could để nói khả năng: "There might be life on other planets." và will cho tương lai.',
+ extra:[
+   ["extraterrestrial","n, adj","/ˌekstrətəˈrestriəl/","người/thuộc ngoài Trái Đất",["The film is about extraterrestrial life.","They searched for extraterrestrial signals."]],
+   ["habitable","adj","/ˈhæbɪtəbl/","có thể sinh sống được",["Is Mars habitable?","Scientists look for habitable planets."]],
+   ["orbit","n, v","/ˈɔːbɪt/","quỹ đạo; bay quanh quỹ đạo",["The Moon orbits the Earth.","The satellite is in orbit."]],
+   ["telescope","n","/ˈtelɪskəʊp/","kính viễn vọng",["We saw Saturn through a telescope.","The telescope is very powerful."]],
+   ["solar system","n","/ˈsəʊlə ˈsɪstəm/","hệ mặt trời",["Earth is part of the solar system.","There are eight planets in the solar system."]],
+   ["mission","n","/ˈmɪʃn/","sứ mệnh, nhiệm vụ",["The space mission was a success.","NASA launched a new mission."]],
+   ["signal","n","/ˈsɪɡnəl/","tín hiệu",["They detected a strange signal.","The signal came from deep space."]],
+   ["atmosphere","n","/ˈætməsfɪə/","bầu khí quyển",["Mars has a thin atmosphere.","Earth's atmosphere protects us."]],
+   ["theory","n","/ˈθɪəri/","học thuyết, giả thuyết",["It is only a theory.","Scientists tested the theory."]],
+   ["evidence","n","/ˈevɪdəns/","bằng chứng",["There is no evidence of aliens.","Scientists look for evidence."]]
+ ]},
 ],
   9: [
 {n:1, u:'#EF476F', ul:'#FFE9EE', emo:'🏘️', title:'Local Community', vi:'Cộng đồng địa phương',
  branches:[
   {name:'Craft & community', vi:'Nghề & cộng đồng', words:[
-    ["community","n","/kəˈmjuːnəti/","cộng đồng",["Our community is close-knit.","She serves the local community."]],
-    ["craftsman","n","/ˈkrɑːftsmən/","thợ thủ công",["The craftsman makes pottery.","Skilled craftsmen carve wood."]],
-    ["handicraft","n","/ˈhændikrɑːft/","đồ thủ công mĩ nghệ",["The village sells handicrafts.","Handicrafts take time to make."]],
-    ["artisan","n","/ˈɑːtɪzæn/","nghệ nhân",["The artisan weaves silk.","Artisans keep old crafts alive."]],
-    ["attraction","n","/əˈtrækʃn/","điểm hấp dẫn",["The market is a local attraction.","The town has many attractions."]],
-    ["workshop","n","/ˈwɜːkʃɒp/","xưởng",["We visited a pottery workshop.","The workshop makes lanterns."]],
+    ["artisan","n","/ˌɑːtɪˈzæn/","thợ làm nghề thủ công",["The artisan makes beautiful pottery.","Local artisans keep old crafts alive."]],
+    ["community","n","/kəˈmjuːnəti/","cộng đồng",["Our community works together.","She helps the local community."]],
+    ["craft village","n","/ˈkrɑːft vɪlɪdʒ/","làng nghề thủ công",["Bat Trang is a famous craft village.","We visited a craft village near Ha Noi."]],
+    ["handicraft","n","/ˈhændikrɑːft/","sản phẩm thủ công",["The shop sells handicrafts.","Handicrafts take skill and time."]],
+    ["pottery","n","/ˈpɒtəri/","đồ gốm",["This village is famous for pottery.","She learned to make pottery."]],
+    ["speciality","n","/ˌspeʃiˈæləti/","đặc sản",["Pho is a speciality of Ha Noi.","Every region has its speciality."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["preserve","v","/prɪˈzɜːv/","bảo tồn",["We must preserve old traditions.","They preserve historic buildings."]],
-    ["set up","v","/set ʌp/","thành lập",["They set up a new club.","She set up a small business."]],
+  {name:'People', vi:'Người phục vụ cộng đồng', words:[
+    ["community helper","n","/kəˈmjuːnəti helpə/","người phục vụ cộng đồng",["A nurse is a community helper.","Community helpers keep us safe."]],
+    ["firefighter","n","/ˈfaɪəfaɪtə/","lính cứu hoả",["The firefighter saved the family.","Firefighters are very brave."]],
+    ["delivery person","n","/dɪˈlɪvəri pɜːsn/","nhân viên giao hàng",["The delivery person brought my parcel.","A delivery person works long hours."]],
+    ["electrician","n","/ɪˌlekˈtrɪʃn/","thợ điện",["The electrician fixed the lights.","Call an electrician for that wire."]],
   ]},
-  {name:'Adjectives', vi:'Tính từ', words:[
-    ["traditional","adj","/trəˈdɪʃənl/","truyền thống",["It is a traditional craft village.","They make traditional lanterns."]],
-    ["skilled","adj","/skɪld/","lành nghề",["He is a skilled craftsman.","Skilled workers are needed."]],
-    ["famous","adj","/ˈfeɪməs/","nổi tiếng",["The village is famous for pottery.","It is a famous handicraft."]],
-    ["authentic","adj","/ɔːˈθentɪk/","chân thực, đích thực",["They sell authentic handicrafts.","The food here is authentic."]],
+  {name:'Verbs', vi:'Động từ & cụm từ', words:[
+    ["preserve","v","/prɪˈzɜːv/","bảo tồn",["We must preserve old traditions.","They preserve historic houses."]],
+    ["hand down","v","/ˌhænd ˈdaʊn/","truyền lại",["Skills are handed down through families.","She handed down the recipe to her daughter."]],
+    ["get on with","v","/ˌɡet ɒn ˈwɪð/","có quan hệ tốt với",["I get on well with my neighbours.","They get on with each other."]],
+    ["run out of","v","/ˌrʌn ˈaʊt əv/","hết, cạn kiệt",["We ran out of clay.","Don't run out of ideas."]],
+    ["look around","v","/ˌlʊk əˈraʊnd/","ngắm nghía xung quanh",["Let's look around the old village.","She looked around the market."]],
   ]},
  ],
- tip:'Ôn câu hỏi đuôi (tag questions): "It\u2019s a craft village, isn\u2019t it?" và cụm động từ (phrasal verbs).'},
+ tip:'Ôn câu hỏi đuôi (tag questions) và cụm động từ (phrasal verbs): hand down, get on with, run out of.',
+ extra:[
+   ["neighbourhood","n","/ˈneɪbəhʊd/","khu phố",["I grew up in this neighbourhood.","The neighbourhood is friendly."]],
+   ["volunteer","n","/ˌvɒlənˈtɪə/","tình nguyện viên",["Volunteers cleaned the park.","She works as a volunteer."]],
+   ["local","adj","/ˈləʊkl/","(thuộc) địa phương",["We support local shops.","Local food is delicious."]],
+   ["resident","n","/ˈrezɪdənt/","cư dân",["The residents love their town.","Every resident helps out."]],
+   ["landmark","n","/ˈlændmɑːk/","địa danh nổi bật",["The temple is a landmark.","Every town has a landmark."]],
+   ["charity","n","/ˈtʃærəti/","tổ chức từ thiện",["We gave clothes to charity.","The charity helps the poor."]],
+   ["neighbour","n","/ˈneɪbə/","hàng xóm",["My neighbour is very kind.","We help our neighbours."]],
+   ["public service","n","/ˈpʌblɪk ˈsɜːvɪs/","dịch vụ công",["The library is a public service.","Public services should be free."]],
+   ["cooperate","v","/kəʊˈɒpəreɪt/","hợp tác",["Neighbours cooperate to keep the street clean.","We cooperate on community projects."]],
+   ["belong to","v","/bɪˈlɒŋ tə/","thuộc về",["I belong to a small community.","This land belongs to the village."]],
+ ]},
 
 {n:2, u:'#F78C1F', ul:'#FFF0DC', emo:'🌆', title:'City Life', vi:'Cuộc sống thành thị',
  branches:[
   {name:'City nouns', vi:'Danh từ thành phố', words:[
-    ["skyscraper","n","/ˈskaɪskreɪpə/","nhà chọc trời",["The city is full of skyscrapers.","We went up a tall skyscraper."]],
-    ["metro","n","/ˈmetrəʊ/","tàu điện ngầm",["I take the metro to work.","The metro is fast and cheap."]],
-    ["population","n","/ˌpɒpjuˈleɪʃn/","dân số",["The city has a huge population.","The population keeps growing."]],
+    ["metro","n","/ˈmetrəʊ/","hệ thống tàu điện ngầm",["I take the metro to school.","The metro is fast and cheap."]],
+    ["underground","n","/ˈʌndəɡraʊnd/","tàu điện ngầm",["London has a famous underground.","We travelled by underground."]],
+    ["skytrain","n","/ˈskaɪ treɪn/","tàu điện trên không",["The skytrain runs above the road.","We saw the city from the skytrain."]],
+    ["tram","n","/træm/","xe điện",["The old tram runs downtown.","Trams are common in some cities."]],
+    ["downtown","n","/ˌdaʊnˈtaʊn/","khu trung tâm thành phố",["We shopped downtown.","Downtown is always busy."]],
+    ["public amenities","n","/ˈpʌblɪk əˈmiːnətiz/","những tiện ích công cộng",["The city has good public amenities.","Parks are public amenities."]],
+    ["rush hour","n","/ˈrʌʃ aʊə/","giờ cao điểm",["The metro is packed at rush hour.","Avoid driving in rush hour."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["commute","v","/kəˈmjuːt/","đi làm xa",["Many people commute to the city.","She commutes by train."]],
-    ["go up","v","/ɡəʊ ʌp/","tăng lên",["Prices are going up.","The population went up fast."]],
+  {name:'Verbs & phrases', vi:'Động từ & cụm từ', words:[
+    ["get around","v","/ˌɡet əˈraʊnd/","đi lại, di chuyển",["It's easy to get around by bus.","How do you get around the city?"]],
+    ["hang out with","v","/ˌhæŋ ˈaʊt wɪð/","đi chơi cùng ai",["I hang out with friends at weekends.","They hang out at the mall."]],
+    ["carry out","v","/ˌkæri ˈaʊt/","tiến hành",["They carried out a survey.","We carried out the plan."]],
   ]},
   {name:'Adjectives', vi:'Tính từ', words:[
-    ["metropolitan","adj","/ˌmetrəˈpɒlɪtən/","thuộc đô thị lớn",["Tokyo is a metropolitan city.","Metropolitan areas are busy."]],
-    ["fashionable","adj","/ˈfæʃnəbl/","hợp thời trang",["It is a fashionable district.","She wears fashionable clothes."]],
-    ["multicultural","adj","/ˌmʌltiˈkʌltʃərəl/","đa văn hoá",["London is multicultural.","A multicultural city has many cultures."]],
-    ["reliable","adj","/rɪˈlaɪəbl/","đáng tin cậy",["The bus service is reliable.","We need reliable transport."]],
-    ["affordable","adj","/əˈfɔːdəbl/","giá phải chăng",["The flats are affordable.","We look for affordable housing."]],
-    ["cosmopolitan","adj","/ˌkɒzməˈpɒlɪtən/","mang tính quốc tế",["It is a cosmopolitan city.","The area feels cosmopolitan."]],
-    ["crowded","adj","/ˈkraʊdɪd/","đông đúc",["The streets are crowded.","The metro is crowded at rush hour."]],
+    ["bustling","adj","/ˈbʌslɪŋ/","hối hả, nhộn nhịp",["The market is bustling.","It is a bustling city centre."]],
+    ["congested","adj","/kənˈdʒestɪd/","tắc nghẽn (giao thông)",["The roads are congested.","Traffic is congested at noon."]],
+    ["pricey","adj","/ˈpraɪsi/","đắt đỏ",["City flats are pricey.","This café is a bit pricey."]],
+    ["liveable","adj","/ˈlɪvəbl/","(nơi) đáng sống",["It is a liveable city.","Green cities are more liveable."]],
   ]},
  ],
- tip:'Ôn so sánh (hơn/nhất) và cụm động từ chỉ sự thay đổi: go up, go down, get on/off.'},
+ tip:'Ôn so sánh (hơn/nhất) và cụm động từ: get around, hang out with, carry out, come down with.',
+ extra:[
+   ["skyscraper","n","/ˈskaɪskreɪpə/","nhà chọc trời",["The city is full of skyscrapers.","We went up a tall skyscraper."]],
+   ["crowded","adj","/ˈkraʊdɪd/","đông đúc",["The bus was crowded.","City streets are crowded."]],
+   ["convenient","adj","/kənˈviːniənt/","tiện lợi",["The metro is convenient.","Online shopping is convenient."]],
+   ["pollution","n","/pəˈluːʃn/","ô nhiễm",["Big cities have air pollution.","We must reduce pollution."]],
+   ["population","n","/ˌpɒpjuˈleɪʃn/","dân số",["The city has a huge population.","The population keeps growing."]],
+   ["nightlife","n","/ˈnaɪtlaɪf/","cuộc sống về đêm",["The city has exciting nightlife.","Downtown nightlife is lively."]],
+   ["district","n","/ˈdɪstrɪkt/","quận, khu vực",["We live in District 1.","This district is very modern."]],
+   ["high-rise","adj","/ˈhaɪ raɪz/","(nhà) cao tầng",["High-rise flats fill the skyline.","We live in a high-rise building."]],
+   ["commute","v","/kəˈmjuːt/","đi làm/học xa",["He commutes by metro every day.","She commutes two hours to work."]],
+   ["urban","adj","/ˈɜːbən/","thuộc đô thị",["Urban life is fast-paced.","Urban areas keep growing."]],
+ ]},
 
 {n:3, u:'#06A77D', ul:'#E0F5EE', emo:'💪', title:'Healthy Living for Teens', vi:'Sống khoẻ cho tuổi teen',
  branches:[
-  {name:'Health nouns', vi:'Danh từ sức khoẻ', words:[
-    ["wellbeing","n","/ˌwelˈbiːɪŋ/","sự khoẻ mạnh (thể chất & tinh thần)",["Exercise improves wellbeing.","Mental wellbeing matters."]],
-    ["stress","n","/stres/","căng thẳng",["Exams cause stress.","She feels a lot of stress."]],
-    ["diet","n","/ˈdaɪət/","chế độ ăn",["A balanced diet keeps you healthy.","He is on a diet."]],
-    ["nutrition","n","/njuˈtrɪʃn/","dinh dưỡng",["Good nutrition is important.","Fruit has good nutrition."]],
-    ["habit","n","/ˈhæbɪt/","thói quen",["Reading is a good habit.","Break your bad habits."]],
+  {name:'Study & mind', vi:'Học tập & tinh thần', words:[
+    ["accomplish","v","/əˈkʌmplɪʃ/","hoàn thành, đạt được",["She accomplished her goal.","We accomplished a lot today."]],
+    ["assignment","n","/əˈsaɪnmənt/","bài tập",["I finished my assignment.","The assignment is due Friday."]],
+    ["deadline","n","/ˈdedlaɪn/","hạn cuối",["The deadline is tomorrow.","Don't miss the deadline."]],
+    ["due date","n","/ˈdjuː deɪt/","ngày đến hạn",["The due date is next week.","Mark the due date on your calendar."]],
+    ["counsellor","n","/ˈkaʊnsələ/","thầy cô/người tư vấn",["Talk to the school counsellor.","The counsellor gave good advice."]],
+    ["distraction","n","/dɪˈstrækʃn/","điều làm sao lãng",["The phone is a big distraction.","Study without distractions."]],
+  ]},
+  {name:'Feelings & body', vi:'Cảm xúc & cơ thể', words:[
+    ["anxiety","n","/æŋˈzaɪəti/","sự lo lắng",["Exams cause anxiety.","She felt anxiety before the test."]],
+    ["mood","n","/muːd/","tâm trạng",["Music improves my mood.","He is in a good mood today."]],
+    ["mental","adj","/ˈmentl/","(thuộc) tinh thần",["Mental health is important.","Sleep helps mental health."]],
+    ["physical","adj","/ˈfɪzɪkl/","(thuộc) cơ thể",["Physical activity is good.","Sport improves physical health."]],
+    ["optimistic","adj","/ˌɒptɪˈmɪstɪk/","lạc quan",["Stay optimistic about the future.","She is always optimistic."]],
   ]},
   {name:'Verbs', vi:'Động từ', words:[
-    ["avoid","v","/əˈvɔɪd/","tránh",["Avoid junk food.","Try to avoid stress."]],
-    ["maintain","v","/meɪnˈteɪn/","duy trì",["Maintain a healthy weight.","She maintains a good routine."]],
-  ]},
-  {name:'Adjectives', vi:'Tính từ', words:[
-    ["balanced","adj","/ˈbælənst/","cân bằng",["Eat a balanced diet.","Keep a balanced lifestyle."]],
-    ["mental","adj","/ˈmentl/","thuộc tinh thần",["Mental health is important.","Sleep helps mental health."]],
-    ["physical","adj","/ˈfɪzɪkl/","thuộc thể chất",["Physical activity is good for you.","Sport improves physical health."]],
-    ["exhausted","adj","/ɪɡˈzɔːstɪd/","kiệt sức",["I felt exhausted after the exam.","She was exhausted from running."]],
+    ["delay","v","/dɪˈleɪ/","trì hoãn",["Don't delay your homework.","The trip was delayed."]],
+    ["minimise","v","/ˈmɪnɪmaɪz/","giảm tối thiểu",["Minimise screen time before bed.","Try to minimise stress."]],
+    ["accomplish","v","/əˈkʌmplɪʃ/","đạt được",["We can accomplish anything together.","She accomplished her dream."]],
   ]},
  ],
- tip:'Ôn động từ khuyết thiếu chỉ lời khuyên (should, ought to) và câu hỏi trực tiếp/gián tiếp.'},
+ tip:'Ôn động từ khuyết thiếu chỉ lời khuyên (should, ought to) và câu hỏi trực tiếp/gián tiếp.',
+ extra:[
+   ["balanced","adj","/ˈbælənst/","cân bằng",["Eat a balanced diet.","Keep a balanced lifestyle."]],
+   ["nutrition","n","/njuˈtrɪʃn/","dinh dưỡng",["Good nutrition is important.","Fruit has good nutrition."]],
+   ["stress","n","/stres/","căng thẳng",["Exams cause stress.","She feels a lot of stress."]],
+   ["habit","n","/ˈhæbɪt/","thói quen",["Reading is a good habit.","Break your bad habits."]],
+   ["exhausted","adj","/ɪɡˈzɔːstɪd/","kiệt sức",["I was exhausted after the exam.","She felt exhausted from running."]],
+   ["wellbeing","n","/ˌwelˈbiːɪŋ/","sự khoẻ mạnh",["Exercise improves wellbeing.","Mental wellbeing matters."]],
+   ["relax","v","/rɪˈlæks/","thư giãn",["I relax by listening to music.","We relaxed after the exam."]],
+   ["overwhelmed","adj","/ˌəʊvəˈwelmd/","quá tải, choáng ngợp",["She felt overwhelmed by homework.","Don't let stress overwhelm you."]],
+   ["cope with","v","/ˈkəʊp wɪð/","đối phó, vượt qua",["Teens must cope with pressure.","He copes well with stress."]],
+   ["screen time","n","/ˈskriːn taɪm/","thời gian dùng màn hình",["Limit your screen time.","Too much screen time hurts your eyes."]],
+ ]},
 
-{n:4, u:'#118AB2', ul:'#E2F3FA', emo:'⏳', title:'Life in the Past', vi:'Cuộc sống trong quá khứ',
+{n:4, u:'#118AB2', ul:'#E2F3FA', emo:'⏳', title:'Remembering the Past', vi:'Nhớ về quá khứ',
  branches:[
-  {name:'Past life nouns', vi:'Danh từ về quá khứ', words:[
-    ["past","n","/pɑːst/","quá khứ",["Life in the past was different.","We learn from the past."]],
-    ["generation","n","/ˌdʒenəˈreɪʃn/","thế hệ",["My grandparents' generation had no phones.","Each generation has its songs."]],
-    ["tradition","n","/trəˈdɪʃn/","truyền thống",["Old traditions are fading.","They kept family traditions."]],
-    ["fashion","n","/ˈfæʃn/","thời trang",["Fashions change over time.","Bell-bottoms were the fashion then."]],
-    ["oil lamp","n","/ˈɔɪl læmp/","đèn dầu",["People used oil lamps at night.","The oil lamp gave a soft light."]],
-    ["storytelling","n","/ˈstɔːritelɪŋ/","việc kể chuyện",["Storytelling was popular in the past.","Grandpa is good at storytelling."]],
+  {name:'History nouns', vi:'Danh từ lịch sử', words:[
+    ["monument","n","/ˈmɒnjumənt/","tượng đài",["The monument honours heroes.","We visited an old monument."]],
+    ["castle","n","/ˈkɑːsl/","lâu đài",["The castle is very old.","Tourists visit the castle."]],
+    ["complex","n","/ˈkɒmpleks/","khu phức hợp, quần thể",["The temple complex is huge.","We toured the historic complex."]],
+    ["generation","n","/ˌdʒenəˈreɪʃn/","thế hệ",["Each generation has its stories.","Three generations live here."]],
+    ["structure","n","/ˈstrʌktʃə/","cấu trúc, công trình",["The old structure still stands.","This structure is 200 years old."]],
   ]},
   {name:'Verbs', vi:'Động từ', words:[
-    ["entertain","v","/ˌentəˈteɪn/","giải trí",["Radio entertained families.","They entertained guests with music."]],
-    ["change","v","/tʃeɪndʒ/","thay đổi",["Life has changed a lot.","Technology changes everything."]],
+    ["found","v","/faʊnd/","thành lập",["The city was founded long ago.","They founded a school here."]],
+    ["observe","v","/əbˈzɜːv/","duy trì, tuân theo",["We observe old customs.","They observe the tradition every year."]],
+    ["occupy","v","/ˈɒkjupaɪ/","chiếm giữ",["The army occupied the town.","The house is occupied."]],
+    ["promote","v","/prəˈməʊt/","thúc đẩy",["We promote local culture.","The event promotes tradition."]],
+    ["recognise","v","/ˈrekəɡnaɪz/","công nhận",["UNESCO recognised the site.","People recognise its value."]],
   ]},
   {name:'Adjectives', vi:'Tính từ', words:[
-    ["simple","adj","/ˈsɪmpl/","giản dị",["Life was simple in the past.","They lived a simple life."]],
-    ["nostalgic","adj","/nɒˈstældʒɪk/","hoài niệm",["Old photos make me nostalgic.","She felt nostalgic about her childhood."]],
-    ["rare","adj","/reə/","hiếm",["Cars were rare in the past.","It was a rare treat."]],
+    ["ancient","adj","/ˈeɪnʃənt/","cổ đại, lâu đời",["Ancient temples stand here.","We study ancient history."]],
+    ["deep-rooted","adj","/ˌdiːp ˈruːtɪd/","lâu đời, ăn sâu",["It is a deep-rooted custom.","Deep-rooted traditions last."]],
+    ["religious","adj","/rɪˈlɪdʒəs/","(thuộc) tôn giáo",["It is a religious festival.","They have religious beliefs."]],
+    ["barefoot","adj","/ˈbeəfʊt/","chân trần",["Children ran barefoot.","She walked barefoot on the sand."]],
   ]},
  ],
- tip:'Ôn "used to" (thói quen xưa) và "wish" cho điều trái với hiện tại: "I wish I could see the past."'},
+ tip:'Ôn "used to" (thói quen xưa) và "wish" cho điều trái với hiện tại: "I wish I could see the past."',
+ extra:[
+   ["heritage","n","/ˈherɪtɪdʒ/","di sản",["We protect our heritage.","It is a heritage site."]],
+   ["tradition","n","/trəˈdɪʃn/","truyền thống",["We keep old traditions.","It is a family tradition."]],
+   ["memory","n","/ˈmeməri/","kí ức",["I have happy memories.","Old photos bring back memories."]],
+   ["historic","adj","/hɪˈstɒrɪk/","mang tính lịch sử",["It is a historic town.","This is a historic building."]],
+   ["nostalgic","adj","/nɒˈstældʒɪk/","hoài niệm",["Old songs make me nostalgic.","She felt nostalgic."]],
+   ["preserve","v","/prɪˈzɜːv/","bảo tồn",["We preserve historic sites.","They preserve old customs."]],
+   ["legend","n","/ˈledʒənd/","truyền thuyết",["This is an old legend.","The legend explains the lake's name."]],
+   ["relic","n","/ˈrelɪk/","di tích, cổ vật",["The museum keeps ancient relics.","This relic is 500 years old."]],
+   ["former","adj","/ˈfɔːmə/","trước đây, xưa",["This was a former palace.","In former times, life was simple."]],
+   ["look back on","v","/ˈlʊk bæk ɒn/","nhìn lại (quá khứ)",["We look back on our history with pride.","She looks back on her childhood fondly."]],
+ ]},
 
-{n:5, u:'#D62839', ul:'#FDE6E6', emo:'🏯', title:'Wonders of Viet Nam', vi:'Kì quan Việt Nam',
+{n:5, u:'#D62839', ul:'#FDE6E6', emo:'🎒', title:'Our Experiences', vi:'Những trải nghiệm của chúng ta',
  branches:[
-  {name:'Wonder nouns', vi:'Danh từ kì quan', words:[
-    ["wonder","n","/ˈwʌndə/","kì quan",["Ha Long Bay is a natural wonder.","The cave is a real wonder."]],
-    ["landscape","n","/ˈlændskeɪp/","phong cảnh",["The landscape is breathtaking.","We admired the mountain landscape."]],
-    ["heritage","n","/ˈherɪtɪdʒ/","di sản",["It is a World Heritage Site.","We protect our heritage."]],
-    ["pagoda","n","/pəˈɡəʊdə/","chùa",["The pagoda is very old.","We visited a famous pagoda."]],
-    ["cave","n","/keɪv/","hang động",["Son Doong is the largest cave.","The cave is full of stalactites."]],
-    ["citadel","n","/ˈsɪtədəl/","thành cổ",["The Hue Citadel is historic.","The citadel has thick walls."]],
+  {name:'Describing experiences', vi:'Miêu tả trải nghiệm', words:[
+    ["amazing","adj","/əˈmeɪzɪŋ/","tuyệt vời, đáng kinh ngạc",["The trip was amazing.","We had an amazing time."]],
+    ["brilliant","adj","/ˈbrɪliənt/","rất ấn tượng, xuất sắc",["It was a brilliant show.","She had a brilliant idea."]],
+    ["exhilarating","adj","/ɪɡˈzɪləreɪtɪŋ/","đầy phấn khích",["The ride was exhilarating.","Skiing is exhilarating."]],
+    ["embarrassing","adj","/ɪmˈbærəsɪŋ/","đáng xấu hổ",["It was an embarrassing moment.","I made an embarrassing mistake."]],
+    ["army-like","adj","/ˈɑːmi laɪk/","như trong quân đội",["The camp had an army-like routine.","The rules were army-like."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["attract","v","/əˈtrækt/","thu hút",["It attracts many tourists.","The beach attracts visitors."]],
-    ["recognise","v","/ˈrekəɡnaɪz/","công nhận",["UNESCO recognised the site.","The wonder is recognised worldwide."]],
-  ]},
-  {name:'Adjectives', vi:'Tính từ', words:[
-    ["spectacular","adj","/spekˈtækjələ/","ngoạn mục",["The view is spectacular.","It was a spectacular sunset."]],
-    ["historic","adj","/hɪˈstɒrɪk/","mang tính lịch sử",["It is a historic town.","The citadel is a historic place."]],
-    ["breathtaking","adj","/ˈbreθteɪkɪŋ/","ngoạn mục, ngợp thở",["The scenery is breathtaking.","What a breathtaking view!"]],
-    ["ancient","adj","/ˈeɪnʃənt/","cổ kính",["The town has ancient houses.","Ancient temples stand here."]],
+  {name:'Places & things', vi:'Nơi chốn & sự vật', words:[
+    ["campus","n","/ˈkæmpəs/","khuôn viên trường",["The school campus is large.","We walked around the campus."]],
+    ["coral reef","n","/ˈkɒrəl riːf/","rặng san hô",["We saw a coral reef while diving.","The coral reef is colourful."]],
+    ["eco-tour","n","/ˈiːkəʊ tʊə/","du lịch sinh thái",["We joined an eco-tour.","An eco-tour protects nature."]],
+    ["confidence","n","/ˈkɒnfɪdəns/","sự tự tin",["The trip built my confidence.","Speak with confidence."]],
   ]},
  ],
- tip:'Ôn so sánh nhất và mệnh đề quan hệ: "Son Doong, which is in Quang Binh, is the largest cave."'},
+ tip:'Ôn thì hiện tại hoàn thành để kể trải nghiệm: "I have visited many places." / "Have you ever tried...?"',
+ extra:[
+   ["experience","n","/ɪkˈspɪəriəns/","trải nghiệm",["It was a great experience.","She shared her experience."]],
+   ["adventure","n","/ədˈventʃə/","cuộc phiêu lưu",["We had an adventure in the forest.","Life is an adventure."]],
+   ["memorable","adj","/ˈmemərəbl/","đáng nhớ",["It was a memorable trip.","We had a memorable day."]],
+   ["challenge","n","/ˈtʃælɪndʒ/","thử thách",["The hike was a real challenge.","She loves a challenge."]],
+   ["overcome","v","/ˌəʊvəˈkʌm/","vượt qua",["We overcame our fears.","She overcame many difficulties."]],
+   ["thrilling","adj","/ˈθrɪlɪŋ/","hồi hộp, ly kỳ",["The game was thrilling.","It was a thrilling adventure."]],
+   ["unforgettable","adj","/ˌʌnfəˈɡetəbl/","khó quên",["It was an unforgettable summer.","We had an unforgettable trip."]],
+   ["participate","v","/pɑːˈtɪsɪpeɪt/","tham gia",["I participated in the contest.","Everyone participated in the game."]],
+   ["gain","v","/ɡeɪn/","đạt được, thu được",["I gained confidence from the trip.","She gained new skills."]],
+   ["broaden","v","/ˈbrɔːdn/","mở rộng (tầm nhìn)",["Travel broadens your mind.","The trip broadened my knowledge."]],
+ ]},
 
-{n:6, u:'#0FA3B1', ul:'#E0F6F8', emo:'🏙️', title:'Viet Nam: Then and Now', vi:'Việt Nam: Xưa và nay',
+{n:6, u:'#0FA3B1', ul:'#E0F6F8', emo:'🏡', title:'Vietnamese Lifestyle: Then and Now', vi:'Lối sống người Việt: Xưa và nay',
  branches:[
-  {name:'Change nouns', vi:'Danh từ về đổi thay', words:[
-    ["development","n","/dɪˈveləpmənt/","sự phát triển",["The city's development is fast.","Economic development improves life."]],
-    ["progress","n","/ˈprəʊɡres/","sự tiến bộ",["Viet Nam has made great progress.","We see progress everywhere."]],
-    ["transport","n","/ˈtrænspɔːt/","giao thông",["Transport has improved a lot.","Public transport is better now."]],
-    ["technology","n","/tekˈnɒlədʒi/","công nghệ",["Technology has changed daily life.","New technology is everywhere."]],
-    ["economy","n","/ɪˈkɒnəmi/","nền kinh tế",["The economy is growing.","A strong economy creates jobs."]],
-    ["infrastructure","n","/ˈɪnfrəstrʌktʃə/","cơ sở hạ tầng",["New roads improve the infrastructure.","Good infrastructure helps the economy."]],
+  {name:'Family & lifestyle', vi:'Gia đình & lối sống', words:[
+    ["lifestyle","n","/ˈlaɪfstaɪl/","lối sống",["City life is a busy lifestyle.","A healthy lifestyle matters."]],
+    ["household","n","/ˈhaʊshəʊld/","hộ gia đình",["Five people live in the household.","She runs the household."]],
+    ["generation","n","/ˌdʒenəˈreɪʃn/","thế hệ",["Three generations live together.","The older generation values tradition."]],
+    ["gap","n","/ɡæp/","khoảng cách",["There is a generation gap.","We must close the gap."]],
+    ["extended","adj","/ɪkˈstendɪd/","(gia đình) nhiều thế hệ",["They live in an extended family.","Extended families are common."]],
+    ["nuclear","adj","/ˈnjuːkliə/","(gia đình) hai thế hệ",["A nuclear family has parents and children.","Nuclear families are smaller."]],
+  ]},
+  {name:'Values', vi:'Giá trị & tính từ', words:[
+    ["family-oriented","adj","/ˈfæməli ˈɔːrientɪd/","coi trọng gia đình",["Vietnamese people are family-oriented.","It is a family-oriented society."]],
+    ["dependent","adj","/dɪˈpendənt/","lệ thuộc vào",["Children are dependent on parents.","She is dependent on her family."]],
+    ["democratic","adj","/ˌdeməˈkrætɪk/","dân chủ",["They make democratic decisions.","It is a democratic family."]],
+    ["privacy","n","/ˈprɪvəsi/","sự riêng tư",["Teens want more privacy.","Everyone needs some privacy."]],
+    ["opportunity","n","/ˌɒpəˈtjuːnəti/","cơ hội",["Young people have many opportunities.","It is a great opportunity."]],
   ]},
   {name:'Verbs', vi:'Động từ', words:[
-    ["improve","v","/ɪmˈpruːv/","cải thiện",["Living standards have improved.","We want to improve our city."]],
-    ["modernise","v","/ˈmɒdənaɪz/","hiện đại hoá",["They modernised the factory.","The city is modernising fast."]],
-    ["develop","v","/dɪˈveləp/","phát triển",["The country continues to develop.","They develop new areas."]],
-  ]},
-  {name:'Adjectives', vi:'Tính từ', words:[
-    ["modern","adj","/ˈmɒdn/","hiện đại",["Cities are more modern now.","They live in a modern flat."]],
-    ["rapid","adj","/ˈræpɪd/","nhanh chóng",["There has been rapid growth.","Rapid change is everywhere."]],
-    ["convenient","adj","/kənˈviːniənt/","tiện lợi",["Life is more convenient now.","Online services are convenient."]],
+    ["pursue","v","/pəˈsjuː/","theo đuổi",["She pursues her dream.","They pursue different careers."]],
+    ["replace","v","/rɪˈpleɪs/","thay thế",["Phones replaced letters.","New ways replace old ones."]],
+    ["memorise","v","/ˈmeməraɪz/","ghi nhớ",["We memorise family stories.","Memorise the new words."]],
   ]},
  ],
- tip:'Ôn hiện tại hoàn thành để nói đổi thay: "Viet Nam has developed rapidly." So sánh xưa (used to) và nay.'},
+ tip:'Ôn hiện tại hoàn thành để nói đổi thay và so sánh xưa (used to) và nay: "Families used to be larger."',
+ extra:[
+   ["tradition","n","/trəˈdɪʃn/","truyền thống",["We keep family traditions.","It is an old tradition."]],
+   ["modern","adj","/ˈmɒdn/","hiện đại",["They live a modern life.","Homes are more modern now."]],
+   ["value","n","/ˈvæljuː/","giá trị",["Family values are important.","We share the same values."]],
+   ["respect","v","/rɪˈspekt/","tôn trọng",["We respect our elders.","Respect other people's views."]],
+   ["independent","adj","/ˌɪndɪˈpendənt/","độc lập",["Teens want to be independent.","She is independent now."]],
+   ["convenient","adj","/kənˈviːniənt/","tiện lợi",["Modern life is convenient.","Online services are convenient."]],
+   ["custom","n","/ˈkʌstəm/","phong tục",["Every family has its own customs.","We follow old customs at Tet."]],
+   ["attitude","n","/ˈætɪtjuːd/","thái độ, quan điểm",["Young people have a modern attitude.","Her attitude to life is positive."]],
+   ["adapt","v","/əˈdæpt/","thích nghi",["Families adapt to new lifestyles.","We adapt to changes quickly."]],
+   ["influence","v","/ˈɪnfluəns/","ảnh hưởng đến",["Technology influences our lifestyle.","Parents influence their children."]],
+ ]},
 
 {n:7, u:'#7B5EA7', ul:'#EFE9F8', emo:'🌋', title:'Natural Wonders of the World', vi:'Kì quan thiên nhiên thế giới',
  branches:[
   {name:'Nature nouns', vi:'Danh từ thiên nhiên', words:[
-    ["natural wonder","n","/ˈnætʃrəl ˈwʌndə/","kì quan thiên nhiên",["The Grand Canyon is a natural wonder.","We visited a natural wonder."]],
-    ["canyon","n","/ˈkænjən/","hẻm núi",["The canyon is very deep.","A river runs through the canyon."]],
-    ["reef","n","/riːf/","rạn san hô",["The Great Barrier Reef is huge.","Colourful fish live in the reef."]],
-    ["volcano","n","/vɒlˈkeɪnəʊ/","núi lửa",["The volcano is still active.","We climbed an old volcano."]],
-    ["glacier","n","/ˈɡlæsiə/","sông băng",["The glacier is melting.","A glacier is a river of ice."]],
-    ["summit","n","/ˈsʌmɪt/","đỉnh núi",["They reached the summit.","Snow covers the summit."]],
+    ["ecosystem","n","/ˈiːkəʊsɪstəm/","hệ sinh thái",["The reef is a rich ecosystem.","We protect the ecosystem."]],
+    ["biodiversity","n","/ˌbaɪəʊdaɪˈvɜːsəti/","sự đa dạng sinh học",["The forest has great biodiversity.","Biodiversity keeps nature healthy."]],
+    ["coral","n","/ˈkɒrəl/","san hô",["The coral is colourful.","We saw coral while diving."]],
+    ["peak","n","/piːk/","đỉnh núi",["Snow covers the peak.","They climbed to the peak."]],
+    ["paradise","n","/ˈpærədaɪs/","thiên đường",["The island is a paradise.","This beach is a paradise."]],
+    ["destination","n","/ˌdestɪˈneɪʃn/","điểm đến",["It is a popular destination.","Choose your travel destination."]],
+    ["feature","n","/ˈfiːtʃə/","đặc điểm",["The cave has amazing features.","Its main feature is the waterfall."]],
   ]},
   {name:'Verbs', vi:'Động từ', words:[
-    ["explore","v","/ɪkˈsplɔː/","khám phá",["We explored the jungle.","Tourists explore the caves."]],
-    ["erode","v","/ɪˈrəʊd/","xói mòn",["Water eroded the rocks.","Wind erodes the cliffs."]],
+    ["locate","v","/ləʊˈkeɪt/","định vị, nằm ở",["The park is located in the north.","Can you locate it on the map?"]],
+    ["occur","v","/əˈkɜː/","xảy ra",["Earthquakes occur here.","The event occurs every year."]],
+    ["permit","v","/pəˈmɪt/","cho phép",["Photos are not permitted.","They permit visitors in summer."]],
+    ["possess","v","/pəˈzes/","có, sở hữu",["The country possesses many wonders.","It possesses great beauty."]],
   ]},
   {name:'Adjectives', vi:'Tính từ', words:[
-    ["majestic","adj","/məˈdʒestɪk/","hùng vĩ",["The mountains are majestic.","It was a majestic waterfall."]],
-    ["remote","adj","/rɪˈməʊt/","hẻo lánh, xa xôi",["The island is very remote.","They live in a remote area."]],
-    ["vast","adj","/vɑːst/","rộng lớn",["A vast desert stretches for miles.","The ocean is vast."]],
-    ["stunning","adj","/ˈstʌnɪŋ/","tuyệt đẹp",["The view is stunning.","It was a stunning sunset."]],
+    ["majestic","adj","/məˈdʒestɪk/","hùng vĩ, tráng lệ",["The mountains are majestic.","It was a majestic waterfall."]],
+    ["annual","adj","/ˈænjuəl/","hàng năm",["It is an annual event.","The annual rainfall is high."]],
+    ["sustainable","adj","/səˈsteɪnəbl/","bền vững",["We need sustainable tourism.","Sustainable travel protects nature."]],
+    ["urgent","adj","/ˈɜːdʒənt/","cấp bách",["It is an urgent problem.","We need urgent action."]],
   ]},
  ],
- tip:'Ôn mạo từ a/an/the và câu hỏi đuôi: "The Sahara is huge, isn\u2019t it?"'},
+ tip:'Ôn mạo từ a/an/the và câu hỏi đuôi: "The Sahara is huge, isn\u2019t it?"',
+ extra:[
+   ["waterfall","n","/ˈwɔːtəfɔːl/","thác nước",["The waterfall is stunning.","We heard the waterfall."]],
+   ["canyon","n","/ˈkænjən/","hẻm núi",["The canyon is very deep.","A river runs through the canyon."]],
+   ["remote","adj","/rɪˈməʊt/","hẻo lánh, xa xôi",["The island is remote.","They live in a remote area."]],
+   ["stunning","adj","/ˈstʌnɪŋ/","tuyệt đẹp",["The view is stunning.","It was a stunning sunset."]],
+   ["explore","v","/ɪkˈsplɔː/","khám phá",["We explored the caves.","Tourists explore the jungle."]],
+   ["vast","adj","/vɑːst/","rộng lớn",["The ocean is vast.","A vast desert lies ahead."]],
+   ["glacier","n","/ˈɡlæsiə/","sông băng",["The glacier is melting.","A glacier is a river of ice."]],
+   ["summit","n","/ˈsʌmɪt/","đỉnh núi",["They reached the summit.","Snow covers the summit."]],
+   ["erode","v","/ɪˈrəʊd/","xói mòn",["Water eroded the rocks.","Wind erodes the cliffs."]],
+   ["breathtaking","adj","/ˈbreθteɪkɪŋ/","ngoạn mục, ngợp thở",["The scenery is breathtaking.","What a breathtaking view!"]],
+ ]},
 
 {n:8, u:'#F25C05', ul:'#FEEBDD', emo:'✈️', title:'Tourism', vi:'Du lịch',
  branches:[
   {name:'Tourism nouns', vi:'Danh từ du lịch', words:[
-    ["tourism","n","/ˈtʊərɪzəm/","ngành du lịch",["Tourism brings money to the town.","Tourism is growing fast."]],
-    ["tourist","n","/ˈtʊərɪst/","khách du lịch",["Tourists visit the old town.","The tourist took many photos."]],
-    ["destination","n","/ˌdestɪˈneɪʃn/","điểm đến",["Da Nang is a popular destination.","Choose your holiday destination."]],
-    ["accommodation","n","/əˌkɒməˈdeɪʃn/","chỗ ở",["We booked accommodation online.","The accommodation was comfortable."]],
-    ["souvenir","n","/ˌsuːvəˈnɪə/","đồ lưu niệm",["I bought a souvenir.","Souvenirs remind us of the trip."]],
-    ["sightseeing","n","/ˈsaɪtsiːɪŋ/","tham quan",["We went sightseeing in the city.","Sightseeing is tiring but fun."]],
-    ["guide","n","/ɡaɪd/","hướng dẫn viên",["The guide showed us around.","A guide explained the history."]],
+    ["agency","n","/ˈeɪdʒənsi/","hãng (du lịch)",["A travel agency booked our trip.","The agency offers cheap tours."]],
+    ["agent","n","/ˈeɪdʒənt/","nhân viên hãng",["The agent found us a hotel.","Ask the agent for advice."]],
+    ["brochure","n","/ˈbrəʊʃə/","quyển quảng cáo",["I read a travel brochure.","The brochure shows the hotels."]],
+    ["itinerary","n","/aɪˈtɪnərəri/","lịch trình",["Our itinerary is full.","Check the itinerary for times."]],
+    ["homestay","n","/ˈhəʊmsteɪ/","nhà trọ tại nhà dân",["We stayed at a homestay.","A homestay feels like home."]],
+    ["package holiday","n","/ˈpækɪdʒ hɒlədeɪ/","kì nghỉ trọn gói",["We booked a package holiday.","A package holiday is convenient."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["book","v","/bʊk/","đặt (vé, phòng)",["We booked a hotel room.","Book your tickets early."]],
-    ["explore","v","/ɪkˈsplɔː/","khám phá",["Tourists explore local markets.","We explored the old streets."]],
+  {name:'Types of tourism', vi:'Loại hình du lịch', words:[
+    ["domestic tourism","n","/dəˈmestɪk ˈtʊərɪzəm/","du lịch trong nước",["Domestic tourism is growing.","We enjoy domestic tourism."]],
+    ["food tourism","n","/ˈfuːd ˈtʊərɪzəm/","du lịch ẩm thực",["Food tourism is popular in Hoi An.","She loves food tourism."]],
+    ["shopping tourism","n","/ˈʃɒpɪŋ ˈtʊərɪzəm/","du lịch mua sắm",["Shopping tourism attracts many visitors.","Singapore is great for shopping tourism."]],
   ]},
-  {name:'Adjectives', vi:'Tính từ', words:[
-    ["affordable","adj","/əˈfɔːdəbl/","giá phải chăng",["The tour is affordable.","We found affordable hotels."]],
-    ["exotic","adj","/ɪɡˈzɒtɪk/","kì lạ, ngoại lai",["They visited exotic islands.","The food was exotic."]],
-    ["unforgettable","adj","/ˌʌnfəˈɡetəbl/","khó quên",["It was an unforgettable trip.","We had an unforgettable holiday."]],
+  {name:'Verbs & adjectives', vi:'Động từ & tính từ', words:[
+    ["estimate","v","/ˈestɪmeɪt/","ước tính",["Experts estimate the cost.","We estimate 200 visitors."]],
+    ["wander","v","/ˈwɒndə/","dạo chơi",["We wandered around the old town.","She wandered through the market."]],
+    ["work out","v","/ˌwɜːk ˈaʊt/","soạn thảo, lên (kế hoạch)",["We worked out an itinerary.","Let's work out the details."]],
+    ["world-famous","adj","/ˌwɜːld ˈfeɪməs/","nổi tiếng thế giới",["It is a world-famous site.","She is a world-famous chef."]],
+    ["smooth","adj","/smuːð/","trôi chảy, suôn sẻ",["The trip was smooth.","We had a smooth journey."]],
   ]},
  ],
- tip:'Ôn danh động từ (gerund) sau giới từ và cấu trúc will / be going to cho kế hoạch du lịch.'},
+ tip:'Ôn danh động từ (gerund) sau giới từ và cấu trúc will / be going to cho kế hoạch du lịch.',
+ extra:[
+   ["tourist","n","/ˈtʊərɪst/","khách du lịch",["Tourists visit the old town.","The tourist took photos."]],
+   ["destination","n","/ˌdestɪˈneɪʃn/","điểm đến",["Da Nang is a popular destination.","Choose a holiday destination."]],
+   ["souvenir","n","/ˌsuːvəˈnɪə/","đồ lưu niệm",["I bought a souvenir.","Souvenirs remind us of trips."]],
+   ["accommodation","n","/əˌkɒməˈdeɪʃn/","chỗ ở",["We booked accommodation online.","The accommodation was comfortable."]],
+   ["sightseeing","n","/ˈsaɪtsiːɪŋ/","tham quan",["We went sightseeing.","Sightseeing is tiring but fun."]],
+   ["unforgettable","adj","/ˌʌnfəˈɡetəbl/","khó quên",["It was an unforgettable trip.","We had an unforgettable holiday."]],
+   ["guide","n","/ɡaɪd/","hướng dẫn viên",["The guide showed us around.","A guide explained the history."]],
+   ["book","v","/bʊk/","đặt (vé, phòng)",["We booked a hotel room.","Book your tickets early."]],
+   ["exotic","adj","/ɪɡˈzɒtɪk/","kì lạ, ngoại lai",["They visited exotic islands.","The food was exotic."]],
+   ["affordable","adj","/əˈfɔːdəbl/","giá phải chăng",["The tour is affordable.","We found affordable hotels."]],
+ ]},
 
-{n:9, u:'#0F7FBF', ul:'#E1F0FA', emo:'🗣️', title:'English in the World', vi:'Tiếng Anh trên thế giới',
+{n:9, u:'#0F7FBF', ul:'#E1F0FA', emo:'🗣️', title:'World Englishes', vi:'Các biến thể tiếng Anh',
  branches:[
   {name:'Language nouns', vi:'Danh từ ngôn ngữ', words:[
-    ["language","n","/ˈlæŋɡwɪdʒ/","ngôn ngữ",["English is a global language.","She speaks three languages."]],
-    ["accent","n","/ˈæksent/","giọng, ngữ điệu",["He has an American accent.","I love her British accent."]],
-    ["vocabulary","n","/vəˈkæbjələri/","từ vựng",["Read more to build vocabulary.","She has a wide vocabulary."]],
-    ["pronunciation","n","/prəˌnʌnsiˈeɪʃn/","cách phát âm",["Good pronunciation helps communication.","Practise your pronunciation."]],
-    ["fluency","n","/ˈfluːənsi/","sự trôi chảy",["Speaking daily improves fluency.","She speaks with great fluency."]],
-    ["dialect","n","/ˈdaɪəlekt/","phương ngữ",["Every region has its dialect.","The dialect is hard to understand."]],
+    ["first language","n","/ˌfɜːst ˈlæŋɡwɪdʒ/","ngôn ngữ mẹ đẻ",["English is her first language.","My first language is Vietnamese."]],
+    ["second language","n","/ˌsekənd ˈlæŋɡwɪdʒ/","ngôn ngữ thứ hai",["English is my second language.","She learns French as a second language."]],
+    ["official language","n","/əˈfɪʃl ˈlæŋɡwɪdʒ/","ngôn ngữ chính thức",["English is an official language there.","The country has two official languages."]],
+    ["borrowed word","n","/ˈbɒrəʊd wɜːd/","từ mượn",["'Pizza' is a borrowed word.","English has many borrowed words."]],
+    ["exchange student","n","/ɪksˈtʃeɪndʒ stjuːdnt/","học sinh trao đổi",["She is an exchange student.","Exchange students learn new cultures."]],
+    ["immigrant","n","/ˈɪmɪɡrənt/","người nhập cư",["Many immigrants speak two languages.","The immigrant learned English quickly."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["communicate","v","/kəˈmjuːnɪkeɪt/","giao tiếp",["English helps us communicate.","We communicate by email."]],
-    ["master","v","/ˈmɑːstə/","thành thạo",["She mastered English quickly.","It takes years to master a language."]],
+  {name:'Verbs & phrases', vi:'Động từ & cụm từ', words:[
+    ["consist","v","/kənˈsɪst/","bao gồm",["The course consists of six units.","The team consists of five people."]],
+    ["establish","v","/ɪˈstæblɪʃ/","thành lập",["They established a language school.","The rule was established long ago."]],
+    ["translate","v","/trænzˈleɪt/","dịch",["Please translate this word.","She translates books."]],
+    ["look up","v","/ˌlʊk ˈʌp/","tra (từ điển)",["Look up the word in a dictionary.","I looked it up online."]],
+    ["pick up","v","/ˌpɪk ˈʌp/","học (tự nhiên)",["Children pick up languages fast.","She picked up English abroad."]],
   ]},
   {name:'Adjectives', vi:'Tính từ', words:[
-    ["fluent","adj","/ˈfluːənt/","trôi chảy, lưu loát",["He is fluent in English.","She became fluent after two years."]],
-    ["bilingual","adj","/baɪˈlɪŋɡwəl/","song ngữ",["She is bilingual in English and French.","Bilingual people switch easily."]],
-    ["global","adj","/ˈɡləʊbl/","toàn cầu",["English is a global language.","It is a global company."]],
-    ["foreign","adj","/ˈfɒrən/","(thuộc) nước ngoài",["She learns a foreign language.","Many foreign tourists come here."]],
+    ["bilingual","adj","/baɪˈlɪŋɡwəl/","song ngữ",["She is bilingual.","Bilingual people switch languages easily."]],
+    ["fluent","adj","/ˈfluːənt/","trôi chảy, lưu loát",["He is fluent in English.","She became fluent quickly."]],
+    ["standard","adj","/ˈstændəd/","chuẩn mực",["We learn standard English.","This is standard pronunciation."]],
   ]},
  ],
- tip:'Ôn mệnh đề quan hệ và câu tường thuật: "He said English was useful."'},
+ tip:'Ôn mệnh đề quan hệ và câu tường thuật: "He said English had many varieties."',
+ extra:[
+   ["accent","n","/ˈæksent/","giọng, ngữ điệu",["He has a British accent.","Every region has an accent."]],
+   ["vocabulary","n","/vəˈkæbjələri/","từ vựng",["Read more to build vocabulary.","She has a wide vocabulary."]],
+   ["pronunciation","n","/prəˌnʌnsiˈeɪʃn/","cách phát âm",["Practise your pronunciation.","Good pronunciation helps."]],
+   ["global","adj","/ˈɡləʊbl/","toàn cầu",["English is a global language.","It is a global company."]],
+   ["communicate","v","/kəˈmjuːnɪkeɪt/","giao tiếp",["English helps us communicate.","We communicate by email."]],
+   ["dialect","n","/ˈdaɪəlekt/","phương ngữ",["Every region has a dialect.","The dialect is hard to follow."]],
+   ["mother tongue","n","/ˈmʌðə tʌŋ/","tiếng mẹ đẻ",["Vietnamese is my mother tongue.","She speaks her mother tongue at home."]],
+   ["multilingual","adj","/ˌmʌltiˈlɪŋɡwəl/","đa ngôn ngữ",["Singapore is a multilingual country.","He is multilingual."]],
+   ["expression","n","/ɪkˈspreʃn/","cách diễn đạt, thành ngữ",["This is a common English expression.","Learn useful expressions."]],
+   ["interpret","v","/ɪnˈtɜːprɪt/","phiên dịch (nói)",["She interprets for foreign guests.","He interpreted the speech."]],
+ ]},
 
-{n:10, u:'#06D6A0', ul:'#DFF9F0', emo:'🌱', title:'Planet Care', vi:'Chăm sóc hành tinh',
+{n:10, u:'#06D6A0', ul:'#DFF9F0', emo:'🌍', title:'Planet Earth', vi:'Hành tinh Trái Đất',
  branches:[
-  {name:'Environment nouns', vi:'Danh từ môi trường', words:[
-    ["planet","n","/ˈplænɪt/","hành tinh",["We must protect our planet.","The planet is getting warmer."]],
+  {name:'Nature nouns', vi:'Danh từ thiên nhiên', words:[
+    ["habitat","n","/ˈhæbɪtæt/","môi trường sống",["The forest is their habitat.","Pollution destroys habitats."]],
+    ["ecosystem","n","/ˈiːkəʊsɪstəm/","hệ sinh thái",["We protect the ecosystem.","The reef is a fragile ecosystem."]],
+    ["food chain","n","/ˈfuːd tʃeɪn/","chuỗi thức ăn",["Every animal is in a food chain.","The food chain keeps nature balanced."]],
+    ["landform","n","/ˈlændfɔːm/","dạng địa hình",["Mountains are landforms.","We study different landforms."]],
+    ["nature reserve","n","/ˈneɪtʃə rɪzɜːv/","khu bảo tồn thiên nhiên",["The nature reserve protects animals.","We visited a nature reserve."]],
+    ["outer space","n","/ˌaʊtə ˈspeɪs/","ngoài vũ trụ",["Astronauts travel in outer space.","Earth looks blue from outer space."]],
+  ]},
+  {name:'Environment', vi:'Môi trường', words:[
     ["climate change","n","/ˈklaɪmət tʃeɪndʒ/","biến đổi khí hậu",["Climate change affects everyone.","We must fight climate change."]],
-    ["global warming","n","/ˌɡləʊbl ˈwɔːmɪŋ/","nóng lên toàn cầu",["Global warming melts the ice.","Global warming is a serious problem."]],
-    ["emission","n","/ɪˈmɪʃn/","khí thải",["Cars produce harmful emissions.","We must cut emissions."]],
-    ["conservation","n","/ˌkɒnsəˈveɪʃn/","sự bảo tồn",["Wildlife conservation is important.","They support forest conservation."]],
+    ["ecological balance","n","/ˌiːkəˈlɒdʒɪkl bæləns/","cân bằng sinh thái",["Forests keep the ecological balance.","Pollution harms the ecological balance."]],
+    ["pesticide","n","/ˈpestɪsaɪd/","thuốc trừ sâu",["Pesticides harm insects.","Farmers use too many pesticides."]],
+    ["fertiliser","n","/ˈfɜːtəlaɪzə/","phân bón",["Fertiliser helps crops grow.","Too much fertiliser pollutes water."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["reduce","v","/rɪˈdjuːs/","giảm",["Reduce your plastic use.","We must reduce waste."]],
-    ["protect","v","/prəˈtekt/","bảo vệ",["Protect the rainforests.","We protect endangered animals."]],
-  ]},
-  {name:'Adjectives', vi:'Tính từ', words:[
-    ["sustainable","adj","/səˈsteɪnəbl/","bền vững",["We need sustainable energy.","Sustainable living saves the planet."]],
-    ["eco-friendly","adj","/ˈiːkəʊ frendli/","thân thiện môi trường",["Use eco-friendly products.","Bikes are eco-friendly."]],
-    ["renewable","adj","/rɪˈnjuːəbl/","tái tạo được",["Solar power is renewable.","We invest in renewable energy."]],
-    ["urgent","adj","/ˈɜːdʒənt/","cấp bách",["Climate action is urgent.","It is an urgent problem."]],
+  {name:'Verbs & adjectives', vi:'Động từ & tính từ', words:[
+    ["affect","v","/əˈfekt/","gây ảnh hưởng",["Pollution affects our health.","Weather affects the crops."]],
+    ["harm","v","/hɑːm/","làm hại",["Plastic harms sea animals.","Smoking harms your health."]],
+    ["preserve","v","/prɪˈzɜːv/","bảo tồn",["We preserve nature reserves.","They preserve rare species."]],
+    ["essential","adj","/ɪˈsenʃl/","vô cùng quan trọng",["Water is essential for life.","Sleep is essential."]],
+    ["vital","adj","/ˈvaɪtl/","quan trọng sống còn",["Forests are vital for the planet.","Clean air is vital."]],
   ]},
  ],
- tip:'Ôn câu tường thuật và câu điều kiện: "If we cut emissions, the planet will be healthier."'},
+ tip:'Ôn câu tường thuật và câu điều kiện: "If we protect habitats, animals will survive."',
+ extra:[
+   ["global warming","n","/ˌɡləʊbl ˈwɔːmɪŋ/","nóng lên toàn cầu",["Global warming melts the ice.","Global warming is serious."]],
+   ["endangered","adj","/ɪnˈdeɪndʒəd/","có nguy cơ tuyệt chủng",["Pandas are endangered.","We protect endangered animals."]],
+   ["renewable","adj","/rɪˈnjuːəbl/","tái tạo được",["Solar power is renewable.","We need renewable energy."]],
+   ["conservation","n","/ˌkɒnsəˈveɪʃn/","sự bảo tồn",["Wildlife conservation matters.","They support forest conservation."]],
+   ["pollution","n","/pəˈluːʃn/","ô nhiễm",["Air pollution is harmful.","We must reduce pollution."]],
+   ["sustainable","adj","/səˈsteɪnəbl/","bền vững",["We need sustainable living.","Use sustainable energy."]],
+   ["extinct","adj","/ɪkˈstɪŋkt/","tuyệt chủng",["Dinosaurs are extinct.","This species is nearly extinct."]],
+   ["species","n","/ˈspiːʃiːz/","loài",["This species lives in the ocean.","Many species are in danger."]],
+   ["footprint","n","/ˈfʊtprɪnt/","dấu chân (sinh thái)",["Reduce your carbon footprint.","Our footprint affects the planet."]],
+   ["ecosystem","n","/ˈiːkəʊsɪstəm/","hệ sinh thái",["The reef is a fragile ecosystem.","We protect the ecosystem."]],
+ ]},
 
-{n:11, u:'#3E9B4F', ul:'#E4F4E6', emo:'⚖️', title:'Changing Roles in Society', vi:'Vai trò thay đổi trong xã hội',
+{n:11, u:'#3E9B4F', ul:'#E4F4E6', emo:'📱', title:'Electronic Devices', vi:'Thiết bị điện tử',
  branches:[
-  {name:'Society nouns', vi:'Danh từ xã hội', words:[
-    ["role","n","/rəʊl/","vai trò",["Women play an important role.","His role has changed."]],
-    ["society","n","/səˈsaɪəti/","xã hội",["Society is changing fast.","Everyone contributes to society."]],
-    ["equality","n","/ɪˈkwɒləti/","sự bình đẳng",["We believe in gender equality.","Equality is a basic right."]],
-    ["responsibility","n","/rɪˌspɒnsəˈbɪləti/","trách nhiệm",["Parents share responsibilities.","It is my responsibility."]],
-    ["breadwinner","n","/ˈbredwɪnə/","trụ cột kinh tế",["Both parents can be breadwinners.","She is the breadwinner now."]],
-    ["housework","n","/ˈhaʊswɜːk/","việc nhà",["Men can do housework too.","They share the housework."]],
+  {name:'Devices', vi:'Thiết bị', words:[
+    ["smartwatch","n","/ˈsmɑːtwɒtʃ/","đồng hồ thông minh",["My smartwatch counts my steps.","A smartwatch shows messages."]],
+    ["e-reader","n","/ˈiː riːdə/","máy đọc sách điện tử",["I read novels on my e-reader.","An e-reader holds many books."]],
+    ["camcorder","n","/ˈkæmkɔːdə/","máy quay phim xách tay",["He filmed the trip with a camcorder.","The camcorder is small and light."]],
+    ["3D printer","n","/ˌθriː diː ˈprɪntə/","máy in 3D",["A 3D printer makes models.","We printed a toy on a 3D printer."]],
+    ["robotic vacuum cleaner","n","/rəʊˈbɒtɪk ˈvækjuːm kliːnə/","robot hút bụi",["The robotic vacuum cleaner cleans the floor.","A robotic vacuum cleaner saves time."]],
+    ["portable music player","n","/ˈpɔːtəbl ˈmjuːzɪk pleɪə/","máy nghe nhạc cầm tay",["She has a portable music player.","A portable music player is handy."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["share","v","/ʃeə/","chia sẻ",["Couples share household duties.","We share the chores."]],
-    ["support","v","/səˈpɔːt/","hỗ trợ",["Families support each other.","She supports her parents."]],
+  {name:'Materials', vi:'Vật liệu', words:[
+    ["aluminium","n","/ˌæljəˈmɪniəm/","nhôm",["Cans are made of aluminium.","Aluminium is light."]],
+    ["copper","n","/ˈkɒpə/","đồng",["Wires are made of copper.","Copper conducts electricity."]],
+    ["steel","n","/stiːl/","thép",["The frame is made of steel.","Steel is very strong."]],
+    ["rubber","n","/ˈrʌbə/","cao su",["Tyres are made of rubber.","Rubber is flexible."]],
+    ["plastic","n","/ˈplæstɪk/","chất dẻo, nhựa",["Many devices use plastic.","Plastic is cheap and light."]],
   ]},
   {name:'Adjectives', vi:'Tính từ', words:[
-    ["independent","adj","/ˌɪndɪˈpendənt/","độc lập",["Women are more independent now.","He is financially independent."]],
-    ["flexible","adj","/ˈfleksəbl/","linh hoạt",["Work is more flexible today.","They have flexible roles."]],
-    ["equal","adj","/ˈiːkwəl/","bình đẳng",["Men and women should be equal.","They have equal rights."]],
-    ["traditional","adj","/trəˈdɪʃənl/","truyền thống",["Traditional roles are changing.","In the past, roles were traditional."]],
+    ["portable","adj","/ˈpɔːtəbl/","có thể mang theo",["A laptop is portable.","This speaker is portable."]],
+    ["wireless","adj","/ˈwaɪələs/","không dây",["I use wireless headphones.","The mouse is wireless."]],
+    ["stylish","adj","/ˈstaɪlɪʃ/","hợp thời trang",["The phone looks stylish.","She wears a stylish watch."]],
+    ["virtual","adj","/ˈvɜːtʃuəl/","ảo",["We had a virtual meeting.","Virtual reality is amazing."]],
   ]},
  ],
- tip:'Ôn câu bị động và so sánh: "Housework is shared by both parents now."'},
+ tip:'Ôn câu bị động: "Cans are made of aluminium." và mệnh đề quan hệ để miêu tả thiết bị.',
+ extra:[
+   ["gadget","n","/ˈɡædʒɪt/","thiết bị nhỏ tiện ích",["He loves new gadgets.","This gadget is very useful."]],
+   ["charger","n","/ˈtʃɑːdʒə/","bộ sạc",["I forgot my charger.","The charger is in my bag."]],
+   ["battery","n","/ˈbætəri/","pin",["The battery is low.","Charge the battery fully."]],
+   ["screen","n","/skriːn/","màn hình",["The screen is bright.","Don't stare at the screen too long."]],
+   ["download","v","/ˌdaʊnˈləʊd/","tải xuống",["I downloaded a new app.","Download the file here."]],
+   ["upgrade","v","/ˌʌpˈɡreɪd/","nâng cấp",["I upgraded my phone.","They upgraded the software."]],
+   ["device","n","/dɪˈvaɪs/","thiết bị",["This device is very useful.","New devices appear every year."]],
+   ["touchscreen","n","/ˈtʌtʃskriːn/","màn hình cảm ứng",["The tablet has a touchscreen.","I tapped the touchscreen."]],
+   ["app","n","/æp/","ứng dụng",["I use a study app.","Download the new app."]],
+   ["innovative","adj","/ˈɪnəveɪtɪv/","sáng tạo, đổi mới",["It is an innovative design.","The company is very innovative."]],
+ ]},
 
-{n:12, u:'#5B6CF0', ul:'#E8EAFD', emo:'💼', title:'My Future Career', vi:'Nghề nghiệp tương lai',
+{n:12, u:'#5B6CF0', ul:'#E8EAFD', emo:'💼', title:'Career Choices', vi:'Lựa chọn nghề nghiệp',
  branches:[
-  {name:'Career nouns', vi:'Danh từ nghề nghiệp', words:[
+  {name:'Jobs', vi:'Nghề nghiệp', words:[
     ["career","n","/kəˈrɪə/","sự nghiệp",["I want a career in medicine.","She has a successful career."]],
-    ["profession","n","/prəˈfeʃn/","nghề nghiệp",["Teaching is a noble profession.","He chose the legal profession."]],
-    ["qualification","n","/ˌkwɒlɪfɪˈkeɪʃn/","bằng cấp",["You need qualifications for this job.","She has good qualifications."]],
-    ["skill","n","/skɪl/","kĩ năng",["Communication is an important skill.","He has computer skills."]],
-    ["interview","n","/ˈɪntəvjuː/","phỏng vấn",["I have a job interview tomorrow.","The interview went well."]],
-    ["salary","n","/ˈsæləri/","lương",["The job has a good salary.","She earns a high salary."]],
+    ["surgeon","n","/ˈsɜːdʒən/","bác sĩ phẫu thuật",["The surgeon saved his life.","She trained to be a surgeon."]],
+    ["mechanic","n","/məˈkænɪk/","thợ sửa chữa",["The mechanic fixed my car.","He works as a mechanic."]],
+    ["cashier","n","/kæˈʃɪə/","thu ngân",["The cashier gave me the change.","She works as a cashier."]],
+    ["bartender","n","/ˈbɑːtendə/","thợ pha chế đồ uống",["The bartender made a drink.","He is a friendly bartender."]],
+    ["software engineer","n","/ˈsɒftweə ˌendʒɪˈnɪə/","kĩ sư phần mềm",["She is a software engineer.","Software engineers write code."]],
+    ["assembly worker","n","/əˈsembli wɜːkə/","công nhân dây chuyền",["Assembly workers build cars.","The assembly worker is skilled."]],
   ]},
-  {name:'Verbs', vi:'Động từ', words:[
-    ["apply","v","/əˈplaɪ/","nộp đơn",["I applied for the job.","You can apply online."]],
-    ["earn","v","/ɜːn/","kiếm (tiền)",["Doctors earn a good living.","She earns money by teaching."]],
-    ["achieve","v","/əˈtʃiːv/","đạt được",["Work hard to achieve your goals.","She achieved her dream."]],
+  {name:'Skills & qualities', vi:'Kĩ năng & phẩm chất', words:[
+    ["hand-eye coordination","n","/ˌhænd aɪ kəʊˌɔːdɪˈneɪʃn/","phối hợp tay và mắt",["Surgeons need good hand-eye coordination.","Sport improves hand-eye coordination."]],
+    ["decisive","adj","/dɪˈsaɪsɪv/","quyết đoán",["A good leader is decisive.","She is decisive under pressure."]],
+    ["knowledgeable","adj","/ˈnɒlɪdʒəbl/","am hiểu, thông thạo",["He is knowledgeable about cars.","A guide should be knowledgeable."]],
+    ["inquiring","adj","/ɪnˈkwaɪərɪŋ/","ham học hỏi",["Scientists have an inquiring mind.","She has an inquiring nature."]],
   ]},
-  {name:'Adjectives', vi:'Tính từ', words:[
-    ["ambitious","adj","/æmˈbɪʃəs/","tham vọng",["He is ambitious and hard-working.","She has ambitious plans."]],
-    ["suitable","adj","/ˈsuːtəbl/","phù hợp",["This job is suitable for you.","Find a suitable career."]],
-    ["successful","adj","/səkˈsesfl/","thành công",["She is a successful businesswoman.","He runs a successful company."]],
+  {name:'Describing jobs', vi:'Miêu tả công việc', words:[
+    ["demanding","adj","/dɪˈmɑːndɪŋ/","khắt khe, phức tạp",["Nursing is a demanding job.","The work is demanding."]],
+    ["rewarding","adj","/rɪˈwɔːdɪŋ/","xứng đáng, bổ ích",["Teaching is rewarding.","Volunteering is very rewarding."]],
+    ["repetitive","adj","/rɪˈpetətɪv/","lặp đi lặp lại",["The task is repetitive.","Assembly work can be repetitive."]],
+    ["well-paid","adj","/ˌwel ˈpeɪd/","được trả lương cao",["It is a well-paid job.","Engineers are well-paid."]],
+    ["vocational","adj","/vəʊˈkeɪʃənl/","hướng nghiệp",["He took a vocational course.","Vocational training teaches skills."]],
   ]},
  ],
- tip:'Ôn thì tương lai và câu điều kiện: "If I study hard, I will get a good job." Nói về ước mơ nghề nghiệp.'},
+ tip:'Ôn thì tương lai và câu điều kiện: "If I study hard, I will become a doctor." Nói về ước mơ nghề nghiệp.',
+ extra:[
+   ["qualification","n","/ˌkwɒlɪfɪˈkeɪʃn/","bằng cấp",["You need qualifications for this job.","She has good qualifications."]],
+   ["salary","n","/ˈsæləri/","lương",["The job has a good salary.","She earns a high salary."]],
+   ["interview","n","/ˈɪntəvjuː/","phỏng vấn",["I have a job interview tomorrow.","The interview went well."]],
+   ["apply","v","/əˈplaɪ/","nộp đơn",["I applied for the job.","You can apply online."]],
+   ["ambitious","adj","/æmˈbɪʃəs/","tham vọng",["He is ambitious.","She has ambitious plans."]],
+   ["skill","n","/skɪl/","kĩ năng",["Communication is a key skill.","He has computer skills."]],
+   ["employer","n","/ɪmˈplɔɪə/","chủ lao động, nhà tuyển dụng",["The employer offers good pay.","She impressed her employer."]],
+   ["résumé","n","/ˈrezjumeɪ/","sơ yếu lý lịch",["Send your résumé by email.","Update your résumé regularly."]],
+   ["promotion","n","/prəˈməʊʃn/","sự thăng chức",["She got a promotion last month.","Hard work leads to promotion."]],
+   ["passion","n","/ˈpæʃn/","đam mê",["Follow your passion.","Cooking is her passion."]],
+ ]},
 ]
 };
 let UNITS = [];
@@ -1638,22 +2240,32 @@ function renderUnits(){
     sec.style.setProperty('--u', u.u);
     sec.style.setProperty('--ul', u.ul);
   
-    const branchesHTML = u.branches.map((b,i) => {
-      const c = BRANCH_COLORS[i % BRANCH_COLORS.length];
-      const leaves = b.words.map(w => `
+    const leafHTML = w => `
         <div class="leaf" title="Bấm để xem ví dụ">
           <button class="speak" data-say="${att(w[0])}" title="Nghe phát âm">🔊</button>
           <b>${w[0]} ${w[1] ? `<i class="pos">(${w[1]})</i>` : ''}</b>
           ${w[2] ? `<span class="ipa">${w[2]}</span><br>` : ''}
           <span class="vi">${w[3]}</span>
           <div class="ex">📝 <b>Ví dụ:</b>${(Array.isArray(w[4])?w[4]:[w[4]]).map(ex=>`<div class="ex-item">• ${ex} <button class="speak" data-say="${att(ex)}" title="Nghe câu">🔊</button></div>`).join('')}</div>
-        </div>`).join('');
-      return `
-      <div class="branch" style="--b:${c.b};--bl:${c.bl};--bd:${c.bd}">
-        <div class="branch-label">${b.name}<small>${b.vi}</small></div>
-        <div class="leaves">${leaves}</div>
+        </div>`;
+    const branchHTML = (b, style) => `
+      <div class="branch" style="${style}">
+        <div class="branch-label">${b.label}<small>${b.sub}</small></div>
+        <div class="leaves">${b.words.map(leafHTML).join('')}</div>
       </div>`;
+    const coreBranchesHTML = u.branches.map((b,i) => {
+      const c = BRANCH_COLORS[i % BRANCH_COLORS.length];
+      return branchHTML({label:b.name, sub:b.vi, words:b.words}, `--b:${c.b};--bl:${c.bl};--bd:${c.bd}`);
     }).join('');
+    const hasExtra = Array.isArray(u.extra) && u.extra.length > 0;
+    const extBranchHTML = hasExtra ? branchHTML(
+      {label:'⭐ Từ vựng mở rộng', sub:`${u.extra.length} từ bổ sung, ngoài SGK`, words:u.extra},
+      `--b:#C9A227;--bl:#FFF6D9;--bd:#8A6D00`
+    ).replace('class="branch"', 'class="branch branch-ext"') : '';
+    const branchesHTML = coreBranchesHTML + extBranchHTML;
+  
+    const coreCount = u.branches.reduce((s,b)=>s+b.words.length,0);
+    const writeCount = coreCount + (u.extra ? u.extra.length : 0);
   
     sec.innerHTML = `
       <div class="unit-head">
@@ -1671,8 +2283,8 @@ function renderUnits(){
         <div class="branches">${branchesHTML}</div>
       </div>
       <div class="tip">💡 <b>Mẹo ghi nhớ:</b> ${u.tip}</div>
-      <button class="practice" data-unit="${u.n}">✍️ Luyện viết Unit ${u.n} <span style="font-family:'Nunito';font-size:12px">(${u.branches.reduce((s,b)=>s+b.words.length,0)} từ)</span></button>
-      <button class="practice quiz-mc" data-unit="${u.n}" style="margin-left:10px">📝 Quiz trắc nghiệm <span style="font-family:'Nunito';font-size:12px">(${Math.min(30, Math.max(20, u.branches.reduce((s,b)=>s+b.words.length,0)))} câu)</span></button>`;
+      <button class="practice" data-unit="${u.n}">✍️ Luyện viết Unit ${u.n} <span style="font-family:'Nunito';font-size:12px">(${writeCount} từ)</span></button>
+      <button class="practice quiz-mc" data-unit="${u.n}" style="margin-left:10px">📝 Quiz trắc nghiệm <span style="font-family:'Nunito';font-size:12px">(${Math.min(30, Math.max(20, coreCount))} câu)</span></button>`;
     container.appendChild(sec);
   });
 }
@@ -1703,7 +2315,6 @@ function speak(text, rate){
 }
 
 /* Click a word -> toggle example | click 🔊 -> speak | click ✍️ -> quiz */
-
 /* ===== GRADE PICKER (combined) ===== */
 const GRADE_COLORS = {6:'#EF476F', 7:'#F78C1F', 8:'#06A77D', 9:'#118AB2'};
 const GRADE_EMOJI = {6:'🏫', 7:'🎨', 8:'🌏', 9:'🚀'};
@@ -1724,14 +2335,13 @@ const gradeView = document.getElementById('gradeView');
 const backbar = document.getElementById('backbar');
 const coverKicker = document.querySelector('#gradeView .kicker');
 const coverH1 = document.querySelector('#gradeView h1');
-const coverSub = document.querySelector('#gradeView .cover .sub') || document.querySelector('#gradeView p.sub');
 
 function buildGradeCards(){
   const grid = document.getElementById('gradeGrid');
   grid.innerHTML = '';
   [6,7,8,9].forEach(g => {
-    let words = 0;
-    ALL_GRADES[g].forEach(u => u.branches.forEach(b => words += b.words.length));
+    let core = 0, ext = 0;
+    ALL_GRADES[g].forEach(u => { u.branches.forEach(b => core += b.words.length); ext += (u.extra||[]).length; });
     const gr = GRADE_GRAD[g];
     const card = document.createElement('div');
     card.className = 'grade-card';
@@ -1747,7 +2357,7 @@ function buildGradeCards(){
         <div class="gc-emoji">${GRADE_EMOJI[g]}</div>
       </div>
       <div class="gc-body">
-        <div class="gc-badges"><span class="b">12 units</span><span class="b">${words} từ</span></div>
+        <div class="gc-badges"><span class="b">12 units</span><span class="b">${core} từ</span><span class="b">⭐ +${ext}</span></div>
         <div class="gc-theme">${GRADE_THEME[g]}</div>
         <div class="gc-go">Mở lớp ${g} →</div>
       </div>`;
@@ -1844,7 +2454,8 @@ function norm(s){
 
 function startQuiz(n){
   const u = UNITS.find(x => x.n === n);
-  const words = shuffle(u.branches.flatMap(b => b.words.slice()));
+  const allWords = u.branches.flatMap(b => b.words.slice()).concat(u.extra || []);
+  const words = shuffle(allWords);
   Q = {u, words, i: 0, score: 0, done: false};
   quizEl.style.setProperty('--u', u.u);
   $('q-title').textContent = `✍️ Luyện viết – Unit ${u.n}: ${u.title}`;
